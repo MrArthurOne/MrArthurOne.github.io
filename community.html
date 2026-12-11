@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Community Board for the Marvel Rivals Hero Rework Proposal: submission template, worked example, and pinned community ideas.">
+<title>Community Board — Marvel Rivals Rework Proposal</title>
+<script>
+(function(){var t;try{t=localStorage.getItem('mr-theme')}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
+document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+  :root{--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--radius:12px}
+  html[data-theme="dark"]{
+    --background:#0c1018;--foreground:#e9edf4;--muted:#141a26;--muted-foreground:#a7b1c4;
+    --card:#182031;--card-foreground:#e9edf4;--border:#3b4866;--input:#1d2536;
+    --primary:#7cabff;--primary-foreground:#0b0e14;--accent:#f5b84f;--success:#57d68a;
+    --code-background:#1a2233;--code-foreground:#dbe4f0;
+  }
+  html[data-theme="light"]{
+    --background:#f6f7f9;--foreground:#161a22;--muted:#eceef2;--muted-foreground:#5a6474;
+    --card:#ffffff;--card-foreground:#161a22;--border:#d4dae4;--input:#fff;
+    --primary:#2563eb;--primary-foreground:#fff;--accent:#b45309;--success:#16a34a;
+    --code-background:#eef0f4;--code-foreground:#161a22;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);line-height:1.65;font-size:16px}
+  a{color:var(--primary)}
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:13px 18px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .tb-title{font-weight:700;font-size:.92em}
+  .tb-link{color:var(--accent);font-size:.78em;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 11px;margin-left:auto;font-weight:600}
+  .tb-link:hover{border-color:var(--accent)}
+  #themeBtn{background:none;border:1px solid var(--border);color:var(--foreground);border-radius:8px;padding:4px 11px;cursor:pointer;font-size:.78em}
+  #themeBtn:hover{border-color:var(--accent);color:var(--accent)}
+  .wrap{max-width:920px;margin:0 auto;padding:30px 22px 70px}
+  .cover{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 30px;margin-bottom:30px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .cover-kicker{font-size:.72em;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:8px}
+  h1{font-size:1.9em;margin:.1em 0 .4em}
+  h2{font-size:1.3em;margin:1.8em 0 .6em;padding-bottom:8px;border-bottom:2px solid var(--border)}
+  h3{font-size:1.05em;margin:1.4em 0 .4em}
+  p{margin:.6em 0}
+  .muted{color:var(--muted-foreground);font-size:.9em}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .callout{border-left:4px solid var(--accent);background:var(--muted);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+  .callout.good{border-color:var(--success)}
+  .callout.bad{border-color:#f87171}
+  .callout .tag{font-size:.68em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .callout.good .tag{color:var(--success)}
+  .callout.bad .tag{color:#f87171}
+  ol.template-steps>li{margin:.9em 0}
+  .template-steps strong{color:var(--accent)}
+  pre.template{background:var(--code-background);color:var(--code-foreground);border:1px solid var(--border);border-radius:10px;padding:18px 20px;font-family:var(--font-mono);font-size:.82em;line-height:1.6;overflow-x:auto;white-space:pre;position:relative}
+  .copy-btn{position:absolute;top:10px;right:10px;background:var(--card);border:1px solid var(--border);color:var(--foreground);border-radius:6px;padding:4px 12px;font-size:.72em;cursor:pointer}
+  .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .idea{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .idea-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .idea-who{font-weight:700;font-size:.9em}
+  .idea-badge{font-size:.62em;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:20px;text-transform:uppercase}
+  .b-opinion{background:rgba(245,184,79,.16);color:var(--accent)}
+  .b-data{background:rgba(87,214,138,.16);color:var(--success)}
+  .b-idea{background:rgba(124,171,255,.16);color:var(--primary)}
+  .idea-src{font-size:.74em;color:var(--muted-foreground);margin-left:auto}
+  .idea-src a{color:var(--muted-foreground)}
+  .idea p{margin:.4em 0;font-size:.93em}
+  .idea-body{font-style:italic}
+  .idea-note{font-size:.8em;color:var(--muted-foreground);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+  .wf{background:var(--card);border:1px solid var(--border);color:var(--muted-foreground);border-radius:20px;padding:4px 14px;font-size:.74em;cursor:pointer;font-weight:600}
+  .wf.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+  #ideaSearch{background:var(--input);color:var(--foreground);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.8em;margin-left:auto;min-width:200px}
+  button.primary{background:var(--primary);color:var(--primary-foreground);border:none;border-radius:8px;padding:11px 24px;font-size:.92em;font-weight:700;cursor:pointer}
+  button.primary:hover{filter:brightness(1.12)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+  .sec-nav{display:flex;justify-content:space-between;margin-top:34px;padding-top:16px;border-top:1px solid var(--border);font-size:.85em}
+  /* submission form */
+  .field{display:grid;gap:4px;margin:0 0 12px}
+  .field label{font-size:.78em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground)}
+  .field label .opt{font-weight:400;text-transform:none;letter-spacing:0;opacity:.75}
+  .field input,.field select,.field textarea{background:var(--input);color:var(--foreground);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font:inherit;font-size:.9em;width:100%}
+  .field textarea{min-height:92px;resize:vertical;font-family:var(--font-mono);font-size:.82em}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .again{background:none;border:1px solid var(--border);color:var(--foreground);border-radius:8px;padding:11px 18px;font-size:.85em;cursor:pointer;font-weight:600}
+  .again:hover{border-color:var(--accent);color:var(--accent)}
+  figure.arrowmap{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+  figure.arrowmap svg{width:100%;height:auto;display:block}
+  figure.arrowmap figcaption{font-size:.78em;color:var(--muted-foreground);margin-top:10px}
+  table.kit{width:100%;border-collapse:collapse;font-size:.85em;margin:14px 0}
+  table.kit th,table.kit td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+  table.kit th{background:var(--muted);font-size:.82em;text-transform:uppercase;letter-spacing:.06em}
+  table.kit td.num{font-family:var(--font-mono);white-space:nowrap}
+  table.kit tr:hover td{background:var(--muted)}
+  @media (max-width:640px){.field-row{grid-template-columns:1fr}.wrap{padding:20px 14px 50px}#ideaSearch{margin-left:0;width:100%}}#ideaSearch{margin-left:0;width:100%}.wrap{padding:20px 14px 50px}}
+  @media print{.topbar,.actions,.copy-btn,.filters,#ideaSearch{display:none}body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="tb-title">💬 Community Board</span>
+  <a class="tb-link" href="index.html">← Back to the proposal</a>
+  <button id="themeBtn" aria-label="Switch color theme">☀ Light</button>
+</header>
+<main class="wrap">
+
+<div class="cover">
+  <div class="cover-kicker">Fixing the Fractured Meta · Community Submissions</div>
+  <h1>Community Board</h1>
+  <p>This is where your ideas go. Propose a rework, challenge a number, or add match evidence to any of the four case studies — or start a fifth. Every submission that meets the standard below gets pinned to this board and folded into the next revision of the main document.</p>
+</div>
+
+<h2 id="how">How to make a submission</h2>
+<p>A good submission follows the same standard the main document holds itself to: <strong>claim → evidence → fix → numbers</strong>. You don't need to be a designer — you need to be specific.</p>
+<ol class="template-steps">
+  <li><strong>Pick one hero and one problem.</strong> "Gambit is OP" isn't actionable. "Gambit's Cleansing Touch has no counterplay window" is.</li>
+  <li><strong>Classify the problem</strong> using the four shapes from the main document: Type A (unfixable breakpoint), Type B (skill-gated polarization), Type C (zero opportunity cost), Type D (rework that missed) — or propose a new type.</li>
+  <li><strong>Add evidence.</strong> Patch-note numbers, stat-site figures (with season + sample size), a clip link, or a reproducible calculation. Opinions are welcome too — they just get an OPINION badge instead of DATA.</li>
+  <li><strong>Propose the fix with exact numbers.</strong> Not "reduce damage" but "Piercing Arrow max body damage 96 → 88, so 88 × 1.75 = 154 headshot".</li>
+  <li><strong>Show the math</strong> for any damage/health claim, and list the counterplay: what does the enemy do about it?</li>
+  <li><strong>Submit</strong> with the form below — it builds a pre-filled GitHub issue so your numbers arrive readable, not mangled. Include your name/handle if you want credit.</li>
+</ol>
+
+<h2 id="template">Submission template — copy &amp; fill in</h2>
+<div class="card" style="padding:10px">
+<button class="copy-btn" id="copyTemplate">Copy template</button>
+<pre class="template" id="templateText">SUBMISSION — Marvel Rivals Rework Proposal
+
+1. HERO &amp; PROBLEM
+   Hero:            [one hero, or "System-wide"]
+   Problem type:    [A breakpoint / B polarization / C zero-cost / D missed rework / new]
+   One-line claim:  [what is broken, in one sentence]
+
+2. EVIDENCE
+   [ ] Patch note:    [season + exact numbers changed, with link]
+   [ ] Stats:         [source, season, mode, sample size, figure]
+   [ ] Clip/VoD:      [link + timestamp]
+   [ ] Math:          [your calculation, step by step]
+   [ ] Opinion only:  [that's fine — say so]
+
+3. PROPOSED FIX
+   Change 1:        [current value] -> [new value]
+   Change 2:        ...
+   What stays the same: [what you deliberately did NOT touch, and why]
+
+4. THE MATH
+   [show the key number: damage per hit, time-to-kill, breakpoint, etc.]
+
+5. COUNTERPLAY
+   [what can the enemy do against your version?]
+
+6. CREDIT
+   Name/handle:     [how you want to be credited, or "anonymous"]
+   Links (opt.):    [one per line]</pre>
+</div>
+
+<h2 id="example">A worked example</h2>
+<p class="muted">First a compact one, taken from §4 of the main document — same six headings, nothing extra:</p>
+<div class="card" style="font-size:.92em">
+  <p><strong>1. Hero &amp; problem:</strong> Hawkeye — Type A. One charged headshot deletes any hero ≤ 320 HP, so no stat nerf short of removing the shot can fix the frustration.</p>
+  <p><strong>2. Evidence:</strong> Patch S11 — max headshot 320 at full draw, no damage falloff, infinite ammo. RivalsMeta S11 ranked, 1.078M matches: 52.16% win rate on 1.49% pick rate (specialist weapon, not a generalist one).</p>
+  <p><strong>3. Proposed fix:</strong> Max body damage 320 → 96 (per-arrow, multi-arrow kit added so total output stays viable). Damage falloff begins at 40 m. Keep: charged draw, projectile arc, blast arrow.</p>
+  <p><strong>4. The math:</strong> 96 × 1.75 = <strong>168 max headshot damage — below the lowest 250 HP pool in the game</strong>. No single arrow can ever one-shot a full-health hero again, by construction.</p>
+  <p><strong>5. Counterplay:</strong> Every hero survives the first hit and can react; beyond 40 m the threat drops further; the new grapple gives Hawkeye an escape but on a visible cooldown.</p>
+  <p><strong>6. Credit:</strong> MR-REWORK-v1.1 author.</p>
+</div>
+
+<h2 id="hawkeye-kit">Worked example — the “no one-shot” Hawkeye kit</h2>
+<p class="muted">This submission is the document author’s own, reproduced here exactly as it would be pinned: claim → evidence → fix → math → counterplay. Use it as the bar for your own.</p>
+
+<h3>1 · Hero &amp; problem</h3>
+<p><strong>Hawkeye</strong> — Type A (unfixable breakpoint). A fully drawn arrow hits for <strong>320</strong> on a headshot with no damage falloff, so any hero at or below 320 HP dies in one hit from any distance. Hero health pools sit in a narrow band — the one-shot is not a skill contest, it is a pass/fail check on whether your HP happens to sit below the arrow’s number.</p>
+
+<h3>2 · Proposed kit — multi-arrow, no one-shot</h3>
+<table class="kit">
+  <tr><th>Slot</th><th>Current</th><th>Proposed</th><th>Why</th></tr>
+  <tr><td>Primary — Charged Arrow</td><td class="num">320 headshot, no falloff</td><td class="num">168 headshot max (96 body)</td><td>Under the 250 HP floor, the one-shot becomes impossible by construction, not by patch-by-patch tuning.</td></tr>
+  <tr><td>Secondary — trick arrows</td><td>Blast arrow only</td><td class="num">Trap (3 s root)</td><td>Moves value from damage into lockdown the whole team can use.</td></tr>
+  <tr><td>Third arrow</td><td class="num">—</td><td class="num">Marker (2 s wallhack)</td><td>The archer’s real job: telling the team where the fight is.</td></tr>
+  <tr><td>Movement</td><td>None worth the cooldown</td><td class="num">Grapple 12 s · dash 8 s</td><td>An archer with no escape is a free kill once a dive arrives; movement is the counterplay to the dive.</td></tr>
+  <tr><td>Falloff</td><td>None at any range</td><td class="num">Full to 40 m, −25% past 70 m</td><td>Long shots stay useful without being free damage from spawn.</td></tr>
+</table>
+<figure class="arrowmap">
+<svg viewBox="0 0 720 300" role="img" aria-label="Diagram comparing today’s single 320 headshot against the proposed kit where damage, trap, marker and blast arrows share the job">
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" font-size="13" font-weight="700" fill="currentColor">Today — one arrow does everything</text>
+  <rect x="20" y="40" width="680" height="34" rx="6" fill="#f87171" opacity="0.22" stroke="#f87171"/>
+  <text x="34" y="62" font-size="12" fill="currentColor">Charged headshot · 320 dmg · no falloff · one-shot on every hero ≤ 320 HP</text>
+  <text x="20" y="108" font-size="13" font-weight="700" fill="currentColor">Proposed — four arrows share the job</text>
+  <g color="#7cabff">
+    <line x1="52" y1="150" x2="150" y2="150" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>
+    <line x1="200" y1="150" x2="298" y2="150" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>
+    <line x1="348" y1="150" x2="446" y2="150" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>
+    <line x1="496" y1="150" x2="594" y2="150" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>
+  </g>
+  <g font-size="11" fill="currentColor" text-anchor="middle">
+    <text x="100" y="140">168 hs</text><text x="100" y="180">charged</text>
+    <text x="248" y="140">root 3 s</text><text x="248" y="180">trap</text>
+    <text x="396" y="140">reveal 2 s</text><text x="396" y="180">marker</text>
+    <text x="544" y="140">60 splash</text><text x="544" y="180">blast</text>
+  </g>
+  <line x1="20" y1="212" x2="700" y2="212" stroke="currentColor" opacity="0.25"/>
+  <g font-size="12" fill="currentColor">
+    <text x="20" y="240" font-weight="700">Breakpoint check</text>
+    <text x="20" y="262">96 × 1.75 = 168 → under the 250 HP floor: no full-health one-shot at any range.</text>
+    <text x="20" y="282" opacity="0.75">Two arrows still kill (336), so precision is rewarded without being a coin flip.</text>
+  </g>
+</svg>
+<figcaption>Damage moves off the primary and onto utility: the archer sets up kills for the team instead of deleting a target alone.</figcaption>
+</figure>
+
+<h3>3 · The math, step by step</h3>
+<table class="kit">
+  <tr><th>Line</th><th>Calculation</th><th>Result</th></tr>
+  <tr><td>New max headshot</td><td class="num">96 body × 1.75 multiplier</td><td class="num">168 damage</td></tr>
+  <tr><td>Margin under the floor</td><td class="num">250 − 168</td><td class="num">82 HP survives (33% of pool)</td></tr>
+  <tr><td>Two arrows on a 250 HP hero</td><td class="num">168 × 2</td><td class="num">336 ≥ 250 → kills</td></tr>
+  <tr><td>Long-range falloff</td><td class="num">168 × 0.75 past 70 m</td><td class="num">126 → three arrows to kill at range</td></tr>
+</table>
+
+<h3>4 · Counterplay</h3>
+<p>Survive the first arrow, close the gap, and punish the 12 s grapple cooldown. The trap and marker arrows are countered by breaking line of sight and watching where the archer is aiming: both are visible, both have cast times, and neither deals burst damage.</p>
+
+<h3>5 · What stays the same</h3>
+<p>Draw speed, projectile arc, and body-shot feel are untouched, so existing Hawkeye players keep their muscle memory. Only the payoff of the single perfect shot changes.</p>
+
+<h2 id="goodbad">What gets pinned, what doesn't</h2>
+<div class="callout good"><span class="tag">✓ Gets pinned</span>"Storm's damage boost aura (Type C) lets her team win fights without aiming. Suggest: aura becomes single-target bond with a 12 s cooldown, numbers inside."</div>
+<div class="callout bad"><span class="tag">✗ Doesn't</span>"Storm is broken, delete her." — no problem shape, no evidence, no fix, no numbers. Venting is fine for Reddit; this board is for buildable ideas.</div>
+
+<h2 id="submit">Submit your idea</h2>
+<p class="muted">Fill this in and the button opens a GitHub issue with everything formatted for you. You need a free GitHub account; nothing is stored on this site, and no email address is ever asked for.</p>
+<form class="card" id="subForm" novalidate>
+  <div class="field-row">
+    <div class="field"><label for="f-hero">Hero</label><input id="f-hero" name="hero" required placeholder="Hawkeye, Black Panther, or “System-wide”"></div>
+    <div class="field"><label for="f-type">Problem type</label><select id="f-type" name="ptype">
+      <option>A — unfixable breakpoint</option>
+      <option>B — skill-gated polarization</option>
+      <option>C — zero opportunity cost</option>
+      <option>D — rework that missed</option>
+      <option>Other / new type</option>
+    </select></div>
+  </div>
+  <div class="field"><label for="f-claim">One-line claim</label><input id="f-claim" name="claim" required placeholder="“His charged shot deletes anyone under 320 HP with no reaction window.”"></div>
+  <div class="field"><label for="f-evidence">Evidence <span class="opt">— patch number, stat site (season + sample size), clip link, or your math</span></label><textarea id="f-evidence" name="evidence" required placeholder="S11 patch: max headshot 320, no falloff. RivalsMeta S11 ranked, 1.078M matches: 52.16% WR."></textarea></div>
+  <div class="field-row">
+    <div class="field"><label for="f-cur">Current value(s)</label><input id="f-cur" name="cur" placeholder="96 max body / 320 max headshot"></div>
+    <div class="field"><label for="f-new">Proposed value(s)</label><input id="f-new" name="new" placeholder="96 max body / 168 max headshot"></div>
+  </div>
+  <div class="field"><label for="f-math">The math <span class="opt">— show the breakpoint, not just the damage</span></label><textarea id="f-math" name="math" placeholder="96 × 1.75 = 168 < 250 HP → no single-arrow kill on any full-health hero."></textarea></div>
+  <div class="field"><label for="f-counter">Counterplay <span class="opt">— what does the enemy do about it?</span></label><textarea id="f-counter" name="counter" placeholder="Survive the first arrow, close the distance, punish the 12 s grapple cooldown."></textarea></div>
+  <div class="field-row">
+    <div class="field"><label for="f-who">Credit name <span class="opt">(optional)</span></label><input id="f-who" name="who" placeholder="Handle, or leave blank for anonymous"></div>
+    <div class="field"><label for="f-links">Links <span class="opt">(optional, one per line)</span></label><input id="f-links" name="links" placeholder="https://…"></div>
+  </div>
+  <p id="formMsg" class="muted" role="status" aria-live="polite"></p>
+  <div class="actions">
+    <button class="primary" type="submit">Open pre-filled GitHub issue →</button>
+    <button class="again" type="button" id="copySubmit">Copy as template instead</button>
+  </div>
+</form>
+<h2 id="board">Pinned community ideas</h2>
+<div class="filters">
+  <button class="wf on" data-f="ALL">All</button>
+  <button class="wf" data-f="OPINION">Opinion</button>
+  <button class="wf" data-f="DATA">Data</button>
+  <button class="wf" data-f="IDEA">Idea</button>
+  <input id="ideaSearch" type="search" placeholder="Search ideas…" aria-label="Search ideas">
+</div>
+<div id="ideaWall"></div>
+<div class="sec-nav">
+  <a href="index.html">← Back to the proposal</a>
+  <a href="#how">How to submit ↑</a>
+</div>
+</main>
+<script>
+const ISSUES = [
+  {who:"NyxVektor",badge:"OPINION",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1qhk4oa/gambit_has_easily_the_most_overloaded_ult_in_the/",text:"Gambit has easily the most overloaded ult in the game — damage, healing, cleanse, speed, and it charges everyone's ults faster. You can't out-tempo it."},
+  {who:"Billboard Kitchen",badge:"DATA",src:"Reddit · balance analysis",url:"https://www.reddit.com/r/marvelrivals/comments/1ra2yu3/somehow_balance_has_never_been_worse_some_numbers/",text:"Gambit went from D-tier to the most picked hero after the launch buffs and has survived 12 changes. He's banned in 60% of Celestial+ lobbies."},
+  {who:"Ultrakeks",badge:"OPINION",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1rbnml0/hawkeye_is_arguably_the_most_unhealthy_hero_for/",text:"Hawkeye is arguably the most unhealthy hero for the game. Getting deleted from across the map with no warning is not a skill issue — it's a design issue."},
+  {who:"MaxwellfireIND",badge:"DATA",src:"Reddit · pick/ban data",url:"https://www.reddit.com/r/marvelrivals/comments/1rcnydq/pick_and_ban_rate_of_heroes_in_different_ranks/",text:"Pick and ban rates diverge hard by rank: Panther is perma-banned in Celestial+ but barely touched below Platinum, while Gambit's ban rate is flat across all ranks."},
+  {who:"reddit_bandito",badge:"IDEA",src:"Reddit · BP discussion",url:"https://www.reddit.com/r/marvelrivals/comments/1r6yefe/why_is_black_panther_on_his_way_to_being_perma/",text:"BP needs a dash cap. Two dashes then a cooldown — that's it. Uncapped resets mean one mistake by your team and he wipes you, one mistake by him and he's a thrower."},
+  {who:"Aromatic_Thing_7870",badge:"OPINION",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1q5fmbw/they_buffed_gambit_for_no_reason_and_now_ranked/",text:"They buffed Gambit for no reason and now ranked is unplayable. Every match is mirror Gambit or ban Gambit."},
+  {who:"TayyylorBennett",badge:"IDEA",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1rbnml0/hawkeye_is_arguably_the_most_unhealthy_hero_for/",text:"The problem with 300 HP Hawkeye one-shots is not the damage — it's that there's no counterplay window. Make the draw audible and visible and he's fair."},
+  {who:"Pooltiger576",badge:"OPINION",src:"Reddit · BP perma-ban thread",url:"https://www.reddit.com/r/marvelrivals/comments/1r6yefe/why_is_black_panther_on_his_way_to_being_perma/",text:"I don't even think Panther is that strong. I ban him because watching my backline evaporate in 1.5 seconds is miserable whether we win or not."},
+  {who:"community",badge:"DATA",src:"Official patch notes",url:"https://www.marvelrivals.com/news/",text:"Squirrel Girl S11: acorn 110→95, falloff 70%→60%, ult rework. Result: 42.15% win rate — last of 57 heroes, −7.98 pts from S10."},
+  {who:"theorycrafters ('brief')",badge:"IDEA",src:"This proposal · §4",url:"community.html#hawkeye-kit",text:"Hawkeye as a multi-arrow utility archer: 96 max body → 168 max headshot, so no single arrow ever one-shots again. Kit gains trick arrows, a grapple, and a dash."}
+];
+const wall=document.getElementById('ideaWall');
+let filter='ALL', query='';
+function renderWall(){
+  wall.innerHTML='';
+  ISSUES.filter(i=>(filter==='ALL'||i.badge===filter)&&(!query||(i.who+i.text).toLowerCase().includes(query))).forEach(i=>{
+    const d=document.createElement('div');d.className='idea';
+    d.innerHTML=`<div class="idea-top"><span class="idea-who">${i.who}</span><span class="idea-badge b-${i.badge.toLowerCase()}">${i.badge}</span><span class="idea-src"><a href="${i.url}" target="_blank" rel="noopener">${i.src} ↗</a></span></div><p class="idea-body">“${i.text}”</p>`;
+    wall.appendChild(d);
+  });
+  if(!wall.children.length){wall.innerHTML='<p class="muted">No ideas match. Be the first to submit one above.</p>';}
+}
+document.querySelectorAll('.wf').forEach(b=>b.onclick=()=>{document.querySelectorAll('.wf').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;renderWall();});
+document.getElementById('ideaSearch').oninput=e=>{query=e.target.value.toLowerCase();renderWall();};
+const template=document.getElementById('templateText').textContent;
+function copyTemplate(btn){
+  navigator.clipboard.writeText(template).then(()=>{const t=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=t,1500);});
+}
+document.getElementById('copyTemplate').onclick=e=>copyTemplate(e.target);
+document.getElementById('copySubmit').onclick=e=>copyTemplate(e.target);
+(function(){const b=document.getElementById('themeBtn');const paint=()=>b.textContent=document.documentElement.dataset.theme==='dark'?'☀ Light':'🌙 Dark';paint();
+b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mr-theme',t)}catch(e){}paint();};})();
+(function(){
+  const bug=[...document.querySelectorAll('#ideaWall .idea-src a,a[href*="github.com/MrArthurOne"][href*="issues/new"]')];
+  const BASE='https://github.com/MrArthurOne/MrArthurOne.github.io/issues/new';
+  const form=document.getElementById('subForm');
+  const msg=document.getElementById('formMsg');
+  function value(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+  function section(n,title,body){return n+'. '+title+'\n'+body.split('\n').map(function(l){return '   '+l;}).join('\n');}
+  function issueBody(){
+    var parts=[section(1,'HERO & PROBLEM','Hero: '+value('f-hero')+'\nProblem type: '+value('f-type')+'\nOne-line claim: '+value('f-claim'))];
+    parts.push(section(2,'EVIDENCE',value('f-evidence')||'(none given)'));
+    var fix=[];
+    if(value('f-cur')||value('f-new'))fix.push('Current: '+(value('f-cur')||'—')+'\nProposed: '+(value('f-new')||'—'));
+    if(!fix.length)fix.push('(no numeric change proposed)');
+    parts.push(section(3,'PROPOSED FIX',fix.join('\n')));
+    parts.push(section(4,'THE MATH',value('f-math')||'(none given)'));
+    parts.push(section(5,'COUNTERPLAY',value('f-counter')||'(none given)'));
+    var credit='Name/handle: '+(value('f-who')||'anonymous');
+    if(value('f-links'))credit+='\nLinks:\n'+value('f-links');
+    credit+='\n\nSubmitted via the Community Board: '+location.href;
+    parts.push(section(6,'CREDIT',credit));
+    return 'SUBMISSION — Marvel Rivals Rework Proposal\n\n'+parts.join('\n\n');
+  }
+  function issueUrl(){
+    var hero=value('f-hero')||'New proposal';
+    return BASE+'?title='+encodeURIComponent('[SUBMISSION] '+hero)+'&body='+encodeURIComponent(issueBody())+'&labels='+encodeURIComponent('submission');
+  }
+  if(form){
+    ['f-hero','f-claim','f-evidence'].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.addEventListener('input',function(){msg.textContent='';});
+    });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var missing=['f-hero','f-claim','f-evidence'].filter(function(id){return !value(id);});
+      if(missing.length){
+        msg.style.color='var(--accent)';
+        msg.textContent='Fill in the hero, the one-line claim, and the evidence before submitting — those three are what makes an idea pinnable.';
+        document.getElementById(missing[0]).focus();
+        return;
+      }
+      msg.style.color='';
+      msg.textContent='Opening a pre-filled GitHub issue in a new tab…';
+      window.open(issueUrl(),'_blank','noopener');
+    });
+  }
+  var copyBtn=document.getElementById('copySubmit');
+  if(copyBtn)copyBtn.onclick=function(){
+    var text=issueBody();
+    navigator.clipboard.writeText(text).then(function(){
+      var o=copyBtn.textContent;copyBtn.textContent='Copied ✓';setTimeout(function(){copyBtn.textContent=o;},1500);
+    },function(){
+      msg.style.color='var(--accent)';msg.textContent='Clipboard blocked by the browser — select the text in the fields and copy it manually.';
+    });
+  };
+})();
+renderWall();
+</script>
+</body>
+</html>
