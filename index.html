@@ -1,11 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     HOW TO UPDATE THIS DOCUMENT (each patch cycle)
+     1. Open the <script id="config"> block near the bottom of this file.
+     2. Bump CONFIG.SEASON / CONFIG.LAST_UPDATED / CONFIG.DOC_VERSION.
+     3. Edit the S11 data array (one row per hero: win/pick/ban) — every
+        chart and the Appendix A table rebuild from it automatically.
+     4. Add new community quotes to COMMUNITY_IDEAS[] (handle, date, tag,
+        quote, source URL). Tags: OPINION | DATA | IDEA.
+     5. If NetEase changes a case-study hero's kit, update the spec tables
+        in §4–§7 AND the matching prose numbers — prose numbers are NOT
+        auto-bound; search for the old value (e.g. "320") before shipping.
+     6. Re-upload as index.html to the MrArthurOne.github.io repo.
+     Optional: set CONFIG.FORMSPREE_ENDPOINT to receive feedback submissions.
+     ═══════════════════════════════════════════════════════════════════════ -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marvel Rivals — Hero Design Rework Proposal v1.0</title>
+<title>Marvel Rivals — Hero Design Rework Proposal v1.1</title>
 <style>
   :root{
+    --topbar-h:52px;
     --bg: var(--background, #0d1017);
     --fg: var(--foreground, #e6e9ef);
     --mut: var(--muted-foreground, #9aa3b2);
@@ -22,7 +37,63 @@
   }
   *{box-sizing:border-box}
   html{background:var(--bg);color:var(--fg);font-family:var(--font-sans,system-ui,sans-serif);line-height:1.6}
-  body{margin:0 auto;max-width:920px;padding:0 20px 80px}
+  body{margin:0}
+  /* ── top bar + layout shell ── */
+  .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;height:var(--topbar-h);padding:0 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .topbar .tb-title{font-weight:700;font-size:.88em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tb-ver{font-family:var(--mono);font-size:.72em;color:var(--acc2);border:1px solid var(--acc2);border-radius:99px;padding:1px 9px;white-space:nowrap}
+  #menuBtn{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1em}
+  .pbar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;pointer-events:none}
+  #pbarFill{height:100%;width:0;background:var(--acc)}
+  .layout{display:grid;grid-template-columns:248px minmax(0,880px);gap:40px;max-width:1220px;margin:0 auto;padding:0 20px 80px}
+  aside#tocSide{position:sticky;top:var(--topbar-h);align-self:start;max-height:calc(100vh - var(--topbar-h));overflow:auto;font-size:.87em;padding:18px 4px 18px 0;scrollbar-width:thin}
+  #tocSearch{width:100%;margin-bottom:12px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.95em}
+  #tocSearch:focus{outline:1px solid var(--acc)}
+  aside .toc a{display:block;padding:4px 10px;border-left:2px solid transparent;color:var(--mut);border-radius:0 8px 8px 0;text-decoration:none}
+  aside .toc .n{color:var(--mut);font-family:var(--mono);font-size:.82em;margin-right:9px}
+  aside .toc a:hover{color:var(--fg);text-decoration:none;background:rgba(127,127,127,.07)}
+  aside .toc a.act{color:var(--acc);border-left-color:var(--acc);background:rgba(110,168,255,.07)}
+  #toTop{position:fixed;right:18px;bottom:18px;z-index:60;display:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 13px;cursor:pointer;font-size:1em}
+  #toTop:hover{border-color:var(--acc);color:var(--acc)}
+  .sectnav{display:flex;justify-content:space-between;gap:12px;font-size:.85em;margin-top:2.6em;padding-top:10px;border-top:1px solid var(--line)}
+  .sectnav a{white-space:nowrap}
+  .sectnav .sn-r{margin-left:auto;text-align:right}
+  @media(max-width:980px){
+    .layout{grid-template-columns:1fr;gap:0}
+    #menuBtn{display:inline-block}
+    aside#tocSide{display:none;position:fixed;top:0;left:0;bottom:0;width:284px;background:var(--card);z-index:70;padding:64px 16px 16px;border-right:1px solid var(--line)}
+    aside#tocSide.open{display:block}
+  }
+  .hlink{opacity:0;margin-left:6px;font-size:.7em;text-decoration:none}
+  h2:hover .hlink,h3:hover .hlink{opacity:.6}
+  /* ── unified tables: same everywhere ── */
+  table tbody tr:nth-child(even){background:rgba(127,127,127,.05)}
+  table tbody tr:hover{background:rgba(110,168,255,.06)}
+  .tw{overflow-x:auto;margin:1em 0}
+  .tw table{margin:0}
+  th.sortable{cursor:pointer;user-select:none}
+  th.sortable::after{content:" ⇅";opacity:.35;font-size:.85em}
+  th.sort-asc::after{content:" ▲";opacity:1}
+  th.sort-desc::after{content:" ▼";opacity:1}
+  /* ── community section ── */
+  .fbform-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius,12px);padding:18px;margin:1.2em 0}
+  .fbform-wrap label{display:block;font-size:.82em;font-weight:600;margin:10px 0 4px;color:var(--mut)}
+  .fbform-wrap input,.fbform-wrap select,.fbform-wrap textarea{width:100%;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:.9em}
+  .fbform-wrap textarea{min-height:90px;resize:vertical}
+  .fbform-wrap button{margin-top:14px;background:var(--acc);color:var(--primary-foreground,#fff);border:none;border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}
+  #fbStatus{margin-top:10px;font-size:.85em;color:var(--ok)}
+  .idea{background:var(--card);border:1px solid var(--line);border-radius:var(--radius,12px);padding:12px 16px;margin:10px 0}
+  .idea .iq{font-style:italic}
+  .idea .im{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.78em;color:var(--mut);align-items:center}
+  .ifilter{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:4px 14px;font-size:.8em;cursor:pointer;margin:0 6px 6px 0}
+  .ifilter.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+  /* ── print ── */
+  @media print{
+    .topbar,aside#tocSide,#toTop,.sectnav,#tocSearch,.fbform-wrap,.ifilter{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    h2{page-break-before:always}
+    .chart,.proof{page-break-inside:avoid}
+    aside .toc a::after{content:""}
   h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .5em}
   h1{font-size:2em;margin-top:.4em}
   h2{font-size:1.5em;border-bottom:1px solid var(--line);padding-bottom:.3em;margin-top:2.4em}
@@ -60,10 +131,6 @@
   .kv{display:grid;grid-template-columns:170px 1fr;gap:4px 14px;font-size:.88em;margin:1em 0}
   .kv dt{color:var(--mut);font-weight:600}
   .kv dd{margin:0}
-  .toc{columns:2;column-gap:34px;font-size:.9em}
-  .toc a{display:block;padding:3px 0;color:var(--fg)}
-  .toc a:hover{color:var(--acc);text-decoration:none}
-  .toc .n{color:var(--mut);font-family:var(--mono);font-size:.85em;margin-right:8px}
   .new::after{content:"NEW";font-size:.6em;font-weight:800;letter-spacing:.08em;color:var(--ok);background:rgba(74,222,128,.15);border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:2px}
   .rm::after{content:"REMOVED";font-size:.6em;font-weight:800;letter-spacing:.08em;color:var(--bad);background:rgba(248,113,113,.15);border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:2px}
   .chg::after{content:"CHANGED";font-size:.6em;font-weight:800;letter-spacing:.08em;color:var(--warn);background:rgba(251,191,36,.15);border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:2px}
@@ -83,13 +150,41 @@
 </head>
 <body>
 
+<div class="topbar">
+  <button id="menuBtn" aria-label="Toggle contents">☰</button>
+  <span class="tb-title">Fixing the Fractured Meta — Marvel Rivals Rework Proposal</span>
+  <span class="tb-ver" data-bind="ver">v1.1</span>
+  <div class="pbar"><div id="pbarFill"></div></div>
+</div>
+
+<div class="layout">
+<aside id="tocSide">
+  <input id="tocSearch" type="search" placeholder="Filter sections…" aria-label="Filter sections">
+  <nav class="toc" id="tocNav">
+      <a href="#s1"><span class="n">1</span>Executive Summary</a>
+      <a href="#s2"><span class="n">2</span>Methodology &amp; Design Pillars</a>
+      <a href="#s3"><span class="n">3</span>The Problem Map</a>
+      <a href="#s4"><span class="n">4</span>Case Study 1 — Hawkeye</a>
+      <a href="#s5"><span class="n">5</span>Case Study 2 — Black Panther</a>
+      <a href="#s6"><span class="n">6</span>Case Study 3 — Gambit</a>
+      <a href="#s7"><span class="n">7</span>Case Study 4 — Squirrel Girl</a>
+      <a href="#s8"><span class="n">8</span>Watchlist Heroes</a>
+      <a href="#s9c"><span class="n">9</span>Community Voices &amp; Idea Wall</a>
+      <a href="#s10"><span class="n">10</span>Rollout, Metrics &amp; Guardrails</a>
+      <a href="#s11"><span class="n">11</span>Sources &amp; Community Evidence</a>
+      <a href="#s12"><span class="n">12</span>Appendix A — S11 Stat Table</a>
+      <a href="#s13"><span class="n">13</span>Appendix B — Glossary</a>
+  </nav>
+</aside>
+<main>
+
 <!-- ══════════════════ COVER ══════════════════ -->
 <div class="cover">
   <span class="tag">Design Proposal · Season 11 · December 2026</span>
   <h1>Fixing the Fractured Meta</h1>
   <p class="sub">An evidence-driven rework proposal for Marvel Rivals' most persistent design problems: <b>Hawkeye</b> (the one-shot that refuses to die), <b>Black Panther</b> (the most polarizing Duelist in the game), <b>Gambit</b> (the hero ten nerfs couldn't fix), and <b>Squirrel Girl</b> (a rework that landed in the wrong place). Full kit specifications, damage math, break-point proofs, and citations to community discussion throughout.</p>
   <div class="meta">
-    <span><b>Document</b> MR-REWORK-v1.0</span>
+    <span><b>Document</b> <span data-bind="docid">MR-REWORK-v1.1</span></span>
     <span><b>Data window</b> S11 ranked, 1.078M matches (Dec 11, 2026)</span>
     <span><b>Coverage</b> 4 full reworks + 4-hero watchlist</span>
     <span><b>Author</b> Community design document</span>
@@ -97,22 +192,6 @@
 </div>
 
 <!-- ══════════════════ TOC ══════════════════ -->
-<h2 id="toc">Contents</h2>
-<div class="toc">
-  <a href="#s1"><span class="n">1</span>Executive Summary</a>
-  <a href="#s2"><span class="n">2</span>Methodology &amp; Design Pillars</a>
-  <a href="#s3"><span class="n">3</span>The Problem Map: Win Rate ≠ Design Health</a>
-  <a href="#s4"><span class="n">4</span>Case Study 1 — Hawkeye</a>
-  <a href="#s5"><span class="n">5</span>Case Study 2 — Black Panther</a>
-  <a href="#s6"><span class="n">6</span>Case Study 3 — Gambit</a>
-  <a href="#s7"><span class="n">7</span>Case Study 4 — Squirrel Girl</a>
-  <a href="#s8"><span class="n">8</span>Watchlist: Peni, Devil Dinosaur, Elsa, Winter Soldier</a>
-  <a href="#s9"><span class="n">9</span>Rollout, Metrics &amp; Guardrails</a>
-  <a href="#s10"><span class="n">10</span>Sources &amp; Community Evidence</a>
-  <a href="#s11"><span class="n">11</span>Appendix A — Full Season 11 Stat Table</a>
-  <a href="#s12"><span class="n">12</span>Appendix B — Glossary &amp; Formulas</a>
-</div>
-
 <!-- ══════════════════ 1 EXEC ══════════════════ -->
 <h2 id="s1">1 · Executive Summary</h2>
 <p>Marvel Rivals' balance office is doing hard work with the wrong tool. Across 2025–2026 the pattern repeats: a hero becomes frustrating, NetEase ships stat nerfs, the frustration survives, the win rate collapses or the ban rate doesn't move, and the cycle restarts. Gambit has absorbed <b>12 documented balance changes in roughly one year</b> and is still among the most banned heroes in the game. Hawkeye was nerfed as recently as <b>February 2026</b> and can still delete any hero at or below 320 HP with a single button. Squirrel Girl received a sincere structural rework in Season 11 — and it dropped her from ~50.7% to the <b>worst win rate in the game (42.15%)</b>.</p>
@@ -423,8 +502,39 @@
 <tr><td class="heroTag">Winter Soldier</td><td class="n">46.73% win · 15.7% ban</td><td>Middling win rate, heavy ban: a frustration pick. His arm-grab into delete combo compresses a support's death window below the reaction floor. Prescription: lengthen the grab-to-fire window by 0.2 s and give Bionic Arm a visible charge state — small time changes that respect his identity while restoring the reaction window (P1).</td></tr>
 </table>
 
-<!-- ══════════════════ 9 ROLLOUT ══════════════════ -->
-<h2 id="s9">9 · Rollout, Metrics &amp; Guardrails</h2>
+<!-- ══════════════════ 9 COMMUNITY ══════════════════ -->
+<h2 id="s9c">9 · Community Voices &amp; Idea Wall</h2>
+<p>The document's standing rule is that every design claim must survive contact with the community record. This section is the living version of that record: a wall of pinned opinions, data points and rework ideas (drawn from the threads cited in <a href="#s11">§11</a>, plus new submissions), and a feedback form so the next revision is inspired by more than one player's frustration.</p>
+
+<div class="fbform-wrap">
+  <p style="margin-top:0"><b>Submit an opinion, rework idea or data correction.</b></p>
+  <form id="fbForm">
+    <label for="fbName">Handle / name (optional)</label>
+    <input id="fbName" name="name" maxlength="60" placeholder="e.g. FlexTank#1234 or r/MarvelRivals user">
+    <label for="fbType">Type</label>
+    <select id="fbType" name="type" required>
+      <option value="OPINION">Opinion / frustration report</option>
+      <option value="IDEA">Rework idea</option>
+      <option value="DATA">Data point or correction</option>
+    </select>
+    <label for="fbHero">About which hero?</label>
+    <select id="fbHero" name="hero">
+      <option>Hawkeye</option><option>Black Panther</option><option>Gambit</option>
+      <option>Squirrel Girl</option><option>Other / general</option>
+    </select>
+    <label for="fbMsg">Your point (quote your source if it's data)</label>
+    <textarea id="fbMsg" name="message" required placeholder="What's broken, why the numbers prove it, and what you'd change…"></textarea>
+    <button type="submit">Submit to the wall queue</button>
+    <div id="fbStatus"></div>
+  </form>
+  <p class="small" style="margin-bottom:0">Submissions are reviewed before pinning. Prefer a public trail? <a id="ghIssue" href="#" target="_blank" rel="noopener">Open a GitHub issue instead</a> — issues on the site's repo feed the same wall.</p>
+</div>
+
+<div id="ideaFilters"></div>
+<div id="ideaWall"></div>
+
+<!-- ══════════════════ 10 ROLLOUT ══════════════════ -->
+<h2 id="s10">10 · Rollout, Metrics &amp; Guardrails</h2>
 <h3>9.1 Phasing</h3>
 <table>
 <tr><th style="width:130px">Phase</th><th>Content</th><th style="width:150px">Success gate</th></tr>
@@ -448,7 +558,7 @@
 </ol>
 
 <!-- ══════════════════ 10 SOURCES ══════════════════ -->
-<h2 id="s10">10 · Sources &amp; Community Evidence</h2>
+<h2 id="s11">11 · Sources &amp; Community Evidence</h2>
 <h3>Live statistics</h3>
 <ol class="src">
   <li><a href="https://rivalsheroes.com/heroes/stats">rivalsheroes.com — Hero Stats, Season 11 competitive all ranks</a> (1,078,840 matches, updated Dec 11, 2026). Win/pick/ban for all 57 heroes; Appendix A reproduces it.</li>
@@ -488,7 +598,7 @@
 </ol>
 
 <!-- ══════════════════ 11 APPENDIX A ══════════════════ -->
-<h2 id="s11">11 · Appendix A — Full Season 11 Stat Table (57 heroes)</h2>
+<h2 id="s12">12 · Appendix A — Full Season 11 Stat Table (57 heroes)</h2>
 <p class="small">Competitive, all ranks, 1,078,840 matches, updated Dec 11, 2026. Source: <a href="https://rivalsheroes.com/heroes/stats">rivalsheroes.com</a>. Arrows = change vs Season 10.5. Case-study heroes highlighted.</p>
 <table id="statTable">
 <thead><tr><th>#</th><th>Hero</th><th>Role</th><th class="n">Win %</th><th class="n">Δ</th><th class="n">Pick %</th><th class="n">Ban %</th></tr></thead>
@@ -496,7 +606,7 @@
 </table>
 
 <!-- ══════════════════ 12 APPENDIX B ══════════════════ -->
-<h2 id="s12">12 · Appendix B — Glossary &amp; Formulas</h2>
+<h2 id="s13">13 · Appendix B — Glossary &amp; Formulas</h2>
 <dl class="kv">
   <dt>TTK</dt><dd>Time-to-kill from full HP vs a stationary target: <span class="mono">TTK = (⌈HP/D⌉ − 1) × t_cycle + t_flight</span>.</dd>
   <dt>Break-point</dt><dd>A damage value D such that D ≥ HP(pool) — the enabling condition for a one-shot.</dd>
@@ -506,7 +616,11 @@
   <dt>Type A–D</dt><dd>This document's taxonomy of broken design shapes (§3.1).</dd>
   <dt>Invariant</dt><dd>A structural property (e.g., max single hit &lt; 250) that future numeric tuning must not violate.</dd>
 </dl>
-<p class="small">Document MR-REWORK-v1.0 · Compiled December 11, 2026 · All kit numbers reflect Season 11 (Version 20261113) where sourced; figures marked [wiki] are community-maintained wiki values current as of their stated page-edit dates. Hero names and Marvel Rivals are property of NetEase/Marvel — this is a fan-made design document.</p>
+<p class="small">Document <span data-bind="docid">MR-REWORK-v1.1</span> · Compiled <span data-bind="updated">December 11, 2026</span> · All kit numbers reflect Season 11 (Version 20261113) where sourced; figures marked [wiki] are community-maintained wiki values current as of their stated page-edit dates. Hero names and Marvel Rivals are property of NetEase/Marvel — this is a fan-made design document.</p>
+
+</main>
+</div>
+<button id="toTop" title="Back to top">↑ Top</button>
 
 <script>
 /* ═══════════ DATA ═══════════ */
@@ -683,6 +797,180 @@ S11.forEach((h,i)=>{const tr=document.createElement('tr');
  const dCol=d===0?'var(--mut)':(d>0?'var(--ok)':'var(--bad)');
  tr.innerHTML=`<td class="n">${i+1}</td><td><b>${h[0]}</b></td><td class="small">${h[1]}</td><td class="n"><b>${h[2].toFixed(2)}%</b></td><td class="n" style="color:${dCol}">${dTxt}</td><td class="n">${h[4].toFixed(1)}%</td><td class="n">${h[5].toFixed(1)}%</td>`;
  tb.appendChild(tr)});
+})();
+</script>
+
+<script id="config">
+/* ═════════════════════════════════════════════════════════════════
+   EDIT ME EACH PATCH — see the HOW-TO-UPDATE checklist at the top
+   of this file. Everything below rebuilds from these constants.
+   ═════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  SEASON: "Season 11",
+  LAST_UPDATED: "December 11, 2026",
+  DOC_VERSION: "v1.1",
+  // Free feedback inbox: create a form at https://formspree.io, paste the
+  // endpoint here (e.g. "https://formspree.io/f/abcdwxyz"). While empty,
+  // submissions fall back to the GitHub-issue link below.
+  FORMSPREE_ENDPOINT: "",
+  GITHUB_ISSUES_URL: "https://github.com/MrArthurOne/MrArthurOne.github.io/issues/new"
+};
+
+/* Community wall — add one object per pinned quote/idea.
+   t: OPINION | DATA | IDEA · src: where it came from */
+const COMMUNITY_IDEAS = [
+ {h:"Ok-Syrup1678 · Reddit", d:"2024-12-19", t:"OPINION", q:"Killing someone at full health is just too much.", src:"https://www.thegamer.com/marvel-rivals-players-want-hawkeye-hela-damage-nerfs/"},
+ {h:"Steam Community · 'nerf hawkeye'", d:"2024-12-19", t:"OPINION", q:"Are we really gonna make the same mistake like in Overwatch — one-shots are not fun, nerf them!", src:"https://steamcommunity.com/app/2767030/discussions/0/600766744404976086/"},
+ {h:"Steam Community · 'Is Hawkeye a problem?'", d:"2024-12-20", t:"OPINION", q:"Getting instakilled with a headshot while being fully mobile, dodging, with full life and in partial cover.", src:"https://steamcommunity.com/app/2767030/discussions/0/600766744404969681/"},
+ {h:"Gatita Tiernita · Steam", d:"2025-03-05", t:"IDEA", q:"He should have no more than 2 dashes like Psylocke, at the very most 3.", src:"https://steamcommunity.com/app/2767030/discussions/0/596268535200685116/"},
+ {h:"CrimsonZako · Steam (BR)", d:"2025-02-22", t:"OPINION", q:"Whiffed your dash? You're a sitting duck for 8 seconds… doing so feels like automatic throwing.", src:"https://steamcommunity.com/app/2767030/discussions/0/599645311739134637/"},
+ {h:"Nell · Medium S7 retrospective", d:"2026-03-20", t:"DATA", q:"Black Panther was said to be unplayable this season… but friends in Bronze rank fear his name.", src:"https://medium.com/@nicoleell1617/marvel-rivals-season-7-is-controversial-what-is-loved-and-what-is-hated-c44dab4da281"},
+ {h:"ヒーローNEWS forum thread", d:"2026-12-08", t:"DATA", q:"10 nerfs and 18+ adjustments in a year and still strongest, banned 60%+ of the time — isn't this hero just fundamentally misdesigned?", src:"https://hero-news.com/archives/1796713584.html"},
+ {h:"NetEase Dev Vision (via ComicBook)", d:"2026-11-12", t:"DATA", q:"Squirrel Girl: 'relatively inconsistent K.O. potential'… her primary 'often deals unintended damage off-screen'.", src:"https://comicbook.com/uncategorized/feature/marvel-rivals-is-introducing-another-major-character-rework-its-not-the-hero-youd-expect/"},
+ {h:"allthings.how hotfix analysis", d:"2026-02-18", t:"DATA", q:"At 320 max headshot damage, Hawkeye can still instantly kill any hero sitting at 250 HP or below.", src:"https://allthings.how/marvel-rivals-hawkeye-nerf-explained-what-the-damage-changes-mean-for-breakpoints/"},
+ {h:"Community proposal v1.0", d:"2026-12-11", t:"IDEA", q:"Hawkeye rework brief: multi-arrow kit, no one-shot mechanic — more utility arrows and more movement.", src:"#s4"}
+];
+</script>
+
+<script>
+/* ── bind doc metadata ── */
+(function(){
+  document.querySelectorAll('[data-bind]').forEach(el=>{
+    const k=el.dataset.bind;
+    if(k==='docid')el.textContent='MR-REWORK-'+CONFIG.DOC_VERSION;
+    if(k==='ver')el.textContent=CONFIG.DOC_VERSION;
+    if(k==='updated')el.textContent=CONFIG.LAST_UPDATED;
+    if(k==='season')el.textContent=CONFIG.SEASON;
+  });
+})();
+
+/* ── heading anchor links (h3 get ids; all h2/h3 get ¶) ── */
+(function(){
+  const used=new Set([...document.querySelectorAll('h2[id],h3[id]')].map(e=>e.id));
+  document.querySelectorAll('main h2, main h3').forEach(h=>{
+    if(!h.id){
+      let s=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48);
+      let i=2; while(used.has(s)) s=s.replace(/-\d+$/,'')+'-'+i++; used.add(s); h.id=s;
+    }
+    const a=document.createElement('a');a.className='hlink';a.href='#'+h.id;a.textContent='¶';
+    h.appendChild(a);
+  });
+})();
+
+/* ── wrap tables for mobile overflow ── */
+document.querySelectorAll('main table').forEach(tb=>{
+  if(tb.parentElement.classList.contains('tw'))return;
+  const w=document.createElement('div');w.className='tw';tb.parentNode.insertBefore(w,tb);w.appendChild(tb);
+});
+
+/* ── scroll-spy TOC + progress bar + back-to-top ── */
+(function(){
+  const links=[...document.querySelectorAll('#tocNav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){
+      links.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id));
+    }});
+  },{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>io.observe(s));
+  const fill=document.getElementById('pbarFill'),tt=document.getElementById('toTop');
+  addEventListener('scroll',()=>{
+    const p=scrollY/(document.documentElement.scrollHeight-innerHeight);
+    fill.style.width=(p*100).toFixed(1)+'%';
+    tt.style.display=scrollY>600?'block':'none';
+  },{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+})();
+
+/* ── TOC search + mobile drawer ── */
+(function(){
+  const inp=document.getElementById('tocSearch'),links=[...document.querySelectorAll('#tocNav a')];
+  inp.addEventListener('input',()=>{const q=inp.value.toLowerCase();
+    links.forEach(l=>l.style.display=l.textContent.toLowerCase().includes(q)?'':'none');});
+  const aside=document.getElementById('tocSide'),btn=document.getElementById('menuBtn');
+  btn.onclick=()=>aside.classList.toggle('open');
+  links.forEach(l=>l.addEventListener('click',()=>aside.classList.remove('open')));
+  document.addEventListener('click',e=>{if(aside.classList.contains('open')&&!aside.contains(e.target)&&e.target!==btn)aside.classList.remove('open')});
+})();
+
+/* ── prev/next links at the end of each section ── */
+(function(){
+  const hs=[...document.querySelectorAll('main h2')];
+  hs.forEach((h,i)=>{
+    const nav=document.createElement('div');nav.className='sectnav';
+    const p=i>0?`<a href="#${hs[i-1].id}">← ${hs[i-1].textContent.replace('¶','')}</a>`:'<span></span>';
+    const n=i<hs.length-1?`<span class="sn-r"><a href="#${hs[i+1].id}">${hs[i+1].textContent.replace('¶','')} →</a></span>`:'<span></span>';
+    nav.innerHTML=p+n;
+    (i<hs.length-1?hs[i+1]:document.querySelector('main')).parentNode.insertBefore(nav, i<hs.length-1?hs[i+1]:null);
+  });
+})();
+
+/* ── sortable Appendix A ── */
+(function(){
+  const tb=document.querySelector('#statTable');if(!tb)return;
+  const ths=[...tb.querySelectorAll('th')];let dir=1,last=-1;
+  const val=s=>{const n=s.replace('−','-').replace(/[^\d.\-]/g,'');return n===''?-Infinity:parseFloat(n)};
+  ths.forEach((th,i)=>{th.classList.add('sortable');th.onclick=()=>{
+    if(last===i)dir=-dir;else{dir=1;last=i}
+    ths.forEach(h=>h.classList.remove('sort-asc','sort-desc'));
+    th.classList.add(dir>0?'sort-asc':'sort-desc');
+    const rows=[...tb.querySelectorAll('tbody tr')];
+    rows.sort((a,b)=>{
+      const A=a.cells[i].innerText.trim(),B=b.cells[i].innerText.trim();
+      const numeric=[0,3,4,5,6].includes(i);
+      const c=numeric?val(A)-val(B):A.localeCompare(B);
+      return dir*c;});
+    rows.forEach(r=>tb.querySelector('tbody').appendChild(r));
+  };});
+})();
+
+/* ── community idea wall ── */
+(function(){
+  const wall=document.getElementById('ideaWall'),fbar=document.getElementById('ideaFilters');
+  const pill={OPINION:'red',DATA:'blu',IDEA:'grn'};
+  const COL={OPINION:'var(--c2)',DATA:'var(--c1)',IDEA:'var(--ok)'};
+  function render(f){
+    wall.innerHTML='';
+    COMMUNITY_IDEAS.filter(x=>f==='ALL'||x.t===f).forEach(x=>{
+      const d=document.createElement('div');d.className='idea';
+      d.innerHTML=`<span class="pill ${pill[x.t]||'blu'}">${x.t}</span>
+        <div class="iq" style="margin-top:6px">“${x.q}”</div>
+        <div class="im"><b>${x.h}</b><span>${x.d}</span>${x.src.startsWith('#')?`<a href="${x.src}">in-document</a>`:`<a href="${x.src}" target="_blank" rel="noopener">source ↗</a>`}</div>`;
+      wall.appendChild(d);
+    });
+  }
+  ['ALL','OPINION','DATA','IDEA'].forEach(tag=>{
+    const b=document.createElement('button');b.className='ifilter'+(tag==='ALL'?' on':'');b.textContent=tag;
+    b.onclick=()=>{[...fbar.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');render(tag)};
+    fbar.appendChild(b);
+  });
+  render('ALL');
+})();
+
+/* ── feedback form ── */
+(function(){
+  const form=document.getElementById('fbForm'),st=document.getElementById('fbStatus'),
+        gh=document.getElementById('ghIssue');
+  gh.href=CONFIG.GITHUB_ISSUES_URL;
+  function issueUrl(){
+    const g=n=>document.getElementById(n).value;
+    const title=`[${g('fbType')}] ${g('fbHero')}: ${g('fbMsg').slice(0,60)}`;
+    const body=`**Type:** ${g('fbType')}\n**Hero:** ${g('fbHero')}\n**Handle:** ${g('fbName')||'anonymous'}\n\n${g('fbMsg')}\n\n_Submitted from the Idea Wall._`;
+    return CONFIG.GITHUB_ISSUES_URL+'?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+  }
+  form.addEventListener('input',()=>{gh.href=issueUrl()});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(CONFIG.FORMSPREE_ENDPOINT){
+      try{
+        const r=await fetch(CONFIG.FORMSPREE_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+        st.style.color='var(--ok)';st.textContent=r.ok?'✓ Received — thank you. It will be pinned after review.':'⚠ Delivery failed — please use the GitHub issue link.';
+        if(r.ok)form.reset();return;
+      }catch(_){}
+    }
+    st.style.color='var(--warn)';
+    st.textContent='The submission queue isn\'t wired to a form service yet. Two options: post it publicly via the GitHub-issue link (opens pre-filled), or set FORMSPREE_ENDPOINT in the config block.';
+  });
 })();
 </script>
 </body>
