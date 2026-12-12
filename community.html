@@ -113,7 +113,7 @@ document.documentElement.dataset.theme=t;})();
 <p>A good submission follows the same standard the main document holds itself to: <strong>claim → evidence → fix → numbers</strong>. You don't need to be a designer — you need to be specific.</p>
 <ol class="template-steps">
   <li><strong>Pick one hero and one problem.</strong> "Gambit is OP" isn't actionable. "Gambit's Cleansing Touch has no counterplay window" is.</li>
-  <li><strong>Classify the problem</strong> using the shape classes from the main document (Type A breakpoint, B polarization, C zero-cost, D missed rework, S stat-only, T treadmill): Type A (unfixable breakpoint), Type B (skill-gated polarization), Type C (zero opportunity cost), Type D (rework that missed) — or propose a new type.</li>
+  <li><strong>Classify the problem</strong> using the shape classes from the main document (Type A breakpoint, B polarization, C zero-cost, D missed rework, Z passive siege): Type A (unfixable breakpoint), Type B (skill-gated polarization), Type C (zero opportunity cost), Type D (rework that missed) — or propose a new type.</li>
   <li><strong>Add evidence.</strong> Patch-note numbers, stat-site figures (with season + sample size), a clip link, or a reproducible calculation. Opinions are welcome too — they just get an OPINION badge instead of DATA.</li>
   <li><strong>Propose the fix with exact numbers.</strong> Not "reduce damage" but "Piercing Arrow max body damage 96 → 88, so 88 × 1.75 = 154 headshot".</li>
   <li><strong>Show the math</strong> for any damage/health claim, and list the counterplay: what does the enemy do about it?</li>
@@ -237,6 +237,7 @@ document.documentElement.dataset.theme=t;})();
       <option>B — skill-gated polarization</option>
       <option>C — zero opportunity cost</option>
       <option>D — rework that missed</option>
+      <option>Z — passive siege / map-warping (setup-dependent)</option>
       <option>Other / new type</option>
     </select></div>
   </div>
@@ -274,7 +275,7 @@ document.documentElement.dataset.theme=t;})();
 </main>
 <script>
 const ISSUES = [
-  {who:"NyxVektor",badge:"OPINION",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1qhk4oa/gambit_has_easily_the_most_overloaded_ult_in_the/",text:"Gambit has easily the most overloaded ult in the game — damage, healing, cleanse, speed, and it charges everyone's ults faster. You can't out-tempo it."},
+  {who:"MrArthurOne",badge:"IDEA",src:"Community Board · v1.3",url:"index.html#s8",text:"Peni is far too passive and reliant on set-up and zone control. She is broken on one or two maps because nests are so hard to remove that comps just play protect-the-Peni — ban or lose. Redesign her into a proactive tank with real offensive capabilities, trading away zone control. A full kit redesign would actually attract players."},  {who:"NyxVektor",badge:"OPINION",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1qhk4oa/gambit_has_easily_the_most_overloaded_ult_in_the/",text:"Gambit has easily the most overloaded ult in the game — damage, healing, cleanse, speed, and it charges everyone's ults faster. You can't out-tempo it."},
   {who:"Billboard Kitchen",badge:"DATA",src:"Reddit · balance analysis",url:"https://www.reddit.com/r/marvelrivals/comments/1ra2yu3/somehow_balance_has_never_been_worse_some_numbers/",text:"Gambit went from D-tier to the most picked hero after the launch buffs and has survived 12 changes. He's banned in 60% of Celestial+ lobbies."},
   {who:"Ultrakeks",badge:"OPINION",src:"Reddit · r/marvelrivals",url:"https://www.reddit.com/r/marvelrivals/comments/1rbnml0/hawkeye_is_arguably_the_most_unhealthy_hero_for/",text:"Hawkeye is arguably the most unhealthy hero for the game. Getting deleted from across the map with no warning is not a skill issue — it's a design issue."},
   {who:"MaxwellfireIND",badge:"DATA",src:"Reddit · pick/ban data",url:"https://www.reddit.com/r/marvelrivals/comments/1rcnydq/pick_and_ban_rate_of_heroes_in_different_ranks/",text:"Pick and ban rates diverge hard by rank: Panther is perma-banned in Celestial+ but barely touched below Platinum, while Gambit's ban rate is flat across all ranks."},
