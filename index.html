@@ -288,12 +288,12 @@ document.documentElement.dataset.theme=t;})();
 
 <h3>2.1 Data sources</h3>
 <p>Every quantitative claim in this document is traceable to one of four source classes:</p>
-<dl class="kv">
-  <dt>Live statistics</dt><dd>Season 11 competitive aggregates — 1,078,840 ranked matches, all ranks, updated Dec 11, 2026 (rivalsheroes.com), cross-checked against rivalstracker.com and rivalcounter.com. Full table in Appendix A.</dd>
-  <dt>Official patch text</dt><dd>NetEase Version 20261113 (S11, Nov 13, 2026), Version 20260710 (S10.5 health rework) and the February 19, 2026 hotfix, as reproduced by patchdelta.gg, senseos.gg, beebom.com, allthings.how and theclick.gg.</dd>
-  <dt>Kit numbers</dt><dd>Ability damage/cooldown tables from marvelrivals.wiki.gg (pages edited Nov–Dec 2026) and Liquipedia. Current values are labeled <span class="mono">[wiki]</span> where quoted.</dd>
-  <dt>Community record</dt><dd>Steam Community threads, Reddit threads (via press coverage), and a December 2026 Japanese forum thread on Gambit, quoted with links in §10.</dd>
-</dl>
+<table>
+<tr><th style="width:170px">Source class</th><th>What it covers</th></tr>
+<tr><td><b>Official patch text</b></td><td>NetEase Version 20261113 (S11, Nov 13, 2026), Version 20260710 (S10.5 health rework) and the February 19, 2026 hotfix, as reproduced by patchdelta.gg, senseos.gg, beebom.com, allthings.how and theclick.gg.</td></tr>
+<tr><td><b>Kit numbers</b></td><td>Ability damage/cooldown tables from marvelrivals.wiki.gg (pages edited Nov–Dec 2026) and Liquipedia. Current values are labeled <span class="mono">[wiki]</span> where quoted.</td></tr>
+<tr><td><b>Community record</b></td><td>Steam Community threads, Reddit threads (via press coverage), and a December 2026 Japanese forum thread on Gambit, quoted with links in §10.</td></tr>
+</table>
 
 <h3>2.2 The four design pillars</h3>
 <p>A rework is judged by whether it improves four measurable properties. Each prescription in §4–§7 is annotated with the pillar(s) it serves.</p>
@@ -321,7 +321,7 @@ document.documentElement.dataset.theme=t;})();
 
 <p>Reading the quadrants:</p>
 <ul>
-  <li><b>Top-right (strong <i>and</i> banned):</b> Peni Parker, Gorr, Magik — meta-warping picks. Stat nerfs are the correct tool here for Gorr and Magik, and S11/S11.5 already applied them (Peni −1.1 pts, nerfed again in S11.5 <span class="src">[Beebom]</span>). <b>v1.3 revision:</b> Peni graduates to a full redesign (§8.1) — her problem is a passive job description, not her numbers.</li>
+  <li><b>Top-right (strong <i>and</i> banned):</b> Peni Parker, Gorr, Magik — meta-warping picks. Stat nerfs are the correct tool here for Gorr and Magik, and S11/S11.5 already applied them (Peni −1.1 pts, nerfed again in S11.5 <span class="src">[Beebom]</span>). <b>v1.3 revision:</b> Peni graduates to a full redesign (§8.1). She's passive by design, and the design is the problem.</li>
   <li><b>Top-middle (mediocre win rate, heavy bans):</b> Devil Dinosaur, Spider-Man, Gambit, Emma Frost, Phoenix, Winter Soldier, Elsa. <b>This is the design-debt quadrant</b> — heroes players refuse to share a server with regardless of their win rate. Stat nerfs demonstrably fail here (Gambit: 12 changes, §6). These need structural work.</li>
   <li><b>Bottom-left (weak and unpicked):</b> Squirrel Girl, Punisher, Cyclops, Black Widow — the "invisible" tier. These need rework-or-buff, not bans.</li>
   <li><b>Bottom-right quadrant is empty at scale</b> — heroes are not hated for winning; they are hated for <i>how</i> they win. That is the core evidence for the thesis of this document.</li>
@@ -510,15 +510,15 @@ document.documentElement.dataset.theme=t;})();
 <h3>6.3 The rework: "Pay for what you play"</h3>
 <p>Goal: keep the card-fan identity and the follow-up decision gameplay (Healing Hearts / Breaking Spades branches are genuinely good design — they create visible, readable commitments), and make every category above cost something real.</p>
 <table>
-<tr><th style="width:210px">Change</th><th>Current</th><th>Proposed</th><th>Rationale</th></tr>
-<tr><td>Sleight of Hand economy</td><td>4 points, 8 s per point; each card costs 1</td><td>Unchanged 4 points / 8 s, but Bridge Boost, Purifying Pick-Up, Explosive Trick and Bidding Barrage each cost <b>2 points</b>; Healing Hearts / Breaking Spades cost 1</td><td>The big-ticket answers must visibly deplete the resource bar. He can cleanse <i>or</i> bounce-heal <i>or</i> blast — not all three in one window (P3).</td></tr>
-<tr><td>Purifying Pick-Up</td><td>70 heal/card + full debuff cleanse</td><td>Cleanse limited to <b>2 debuffs per ally</b>, cards heal 60</td><td>Hard full-cleanse removes the attacker's earned value (P1).</td></tr>
-<tr><td>Primary dual-mode</td><td>20 dmg / 28 heal per card, simultaneously</td><td>Cards heal <b>only allies hit</b> and damage <b>only enemies hit</b>, as now — but per-card values become 24 dmg / 24 heal</td><td>Slightly better damage, slightly worse healing: pushes him toward the Duelist-leaning hybrid his pick rate says people want to play (P3).</td></tr>
-<tr><td>Ragin' Royal Flush — scope</td><td>All allies in LOS</td><td><b>Self + 3 allies</b> within 20 m (closest)</td><td>Team-wide, untargetable, no-counterplay value becomes a committed, dodgeable cast (P1).</td></tr>
-<tr><td>Royal Flush — ult acceleration</td><td class="n" style="color:var(--bad)">+30% to all targets</td><td class="n" style="color:var(--ok)"><b>Removed</b></td><td>The loop-keystone. Ult economy must be earned by playing, not printed by an already-strong ult (P3).</td></tr>
-<tr><td>Royal Flush — healing &amp; buffs</td><td class="n">75 HP/s, 10 s, +move/jump speed</td><td class="n">50 HP/s, 8 s, +15% move speed, no jump change</td><td>Right-sizes the save window; keeps the "high-roller tempo" fantasy.</td></tr>
-<tr><td>Royal Flush — Kinetic Transfer</td><td>Bursts worth 20% of allies' attack damage</td><td>Bursts worth <b>12% of Gambit's own card damage only</b>, 25 flat floor</td><td>Damage amp that only scales with Gambit's own accuracy is counterplay-able (P1, P2).</td></tr>
-<tr><td>Cajun Charge</td><td>2 charges, 12 s, enhanced 12 m</td><td>Unchanged</td><td>Healthy, fun, readable.</td></tr>
+<tr><th style="width:190px">Slot</th><th>Ability</th><th style="width:84px">Status</th><th>Specification</th></tr>
+<tr><td><b>Resource</b></td><td>Sleight of Hand</td><td><span class="chg"></span></td><td>4 points, 8 s per point, each card costs 1 — unchanged. But the big-ticket answers now cost <b>2 points</b> each: Bridge Boost, Purifying Pick-Up, Explosive Trick, Bidding Barrage. Healing Hearts / Breaking Spades stay at 1. He can cleanse <i>or</i> bounce-heal <i>or</i> blast — not all three in one window (P3).</td></tr>
+<tr><td><b>Ability</b></td><td>Purifying Pick-Up</td><td><span class="chg"></span></td><td>70 heal/card + full debuff cleanse → cleanse limited to <b>2 debuffs per ally</b>, cards heal 60. A hard full-cleanse removes the attacker's earned value (P1).</td></tr>
+<tr><td><b>Primary</b></td><td>Kinetic Cards (dual mode)</td><td><span class="chg"></span></td><td>Cards still heal <b>only allies hit</b> and damage <b>only enemies hit</b>, but per-card values become <b>24 dmg / 24 heal</b>. Slightly better damage, slightly worse healing: pushes him toward the Duelist-leaning hybrid his pick rate says people want to play (P3).</td></tr>
+<tr><td><b>Ultimate</b></td><td>Ragin' Royal Flush — scope</td><td><span class="chg"></span></td><td>All allies in LOS → <b>self + 3 closest allies within 20 m</b>. Team-wide, untargetable, no-counterplay value becomes a committed, dodgeable cast (P1).</td></tr>
+<tr><td><b>Ultimate</b></td><td>Ragin' Royal Flush — ult acceleration</td><td><span class="rm"></span></td><td><b>+30% ult acceleration to all targets: removed.</b> The loop-keystone. Ult economy must be earned by playing, not printed by an already-strong ult (P3).</td></tr>
+<tr><td><b>Ultimate</b></td><td>Ragin' Royal Flush — healing &amp; buffs</td><td><span class="chg"></span></td><td>75 HP/s, 10 s, +move/jump speed → <b>50 HP/s, 8 s, +15% move speed</b>, no jump change. Right-sizes the save window; keeps the "high-roller tempo" fantasy.</td></tr>
+<tr><td><b>Ultimate</b></td><td>Ragin' Royal Flush — Kinetic Transfer</td><td><span class="chg"></span></td><td>Bursts worth 20% of allies' attack damage → <b>12% of Gambit's own card damage only, 25 flat floor</b>. Damage amp that only scales with Gambit's own accuracy is counterplay-able (P1, P2).</td></tr>
+<tr><td><b>Dash</b></td><td>Cajun Charge</td><td><span class="keep"></span></td><td>Unchanged: 2 charges, 12 s, enhanced to 12 m. Healthy, fun, readable.</td></tr>
 </table>
 
 <div class="callout">
@@ -549,14 +549,14 @@ document.documentElement.dataset.theme=t;})();
 
 <h3>7.3 The rework: keep the consistency, restore the payoff</h3>
 <table>
-<tr><th style="width:200px">Change</th><th>Current</th><th>Proposed</th><th>Rationale</th></tr>
-<tr><td>Burst Acorn — flight</td><td>Bouncy arced projectile, variable bounces</td><td>Max <b>2 bounces</b>, first-bounce restitution raised (more predictable first arc)</td><td>Attack the randomness directly, where the Dev Vision located it — not the damage (P2).</td></tr>
-<tr><td>Burst Acorn — splash</td><td>3 m radius, 60% falloff at edge</td><td><b>2.5 m radius, 65% falloff</b> (edge 35)</td><td>Tighter splash directly solves "unintended off-screen damage" (P1) while a 100 direct hit restores the payoff.</td></tr>
-<tr><td>Burst Acorn — damage</td><td class="n">95</td><td class="n"><b>100</b> direct, still no crit</td><td>1.5/s × 12 ammo; DPS ≈150 direct-ceiling, behind peer duelists — she wins through setups, not raw output.</td></tr>
-<tr><td>New passive — <b>Nut Hoard</b></td><td>—</td><td>3 acorn hits on the same target within 4 s arm the next acorn at <b>+40% (140)</b>, with a visible nut-glow telegraph</td><td>An accuracy payoff that rewards the aimed playstyle the rework wanted, without any single hit reaching one-shot range (140 &lt; 250) (P1, P3).</td></tr>
-<tr><td>Squirrel Blockade</td><td>50 dmg, 2 s stun, 8 s CD</td><td><b>60 dmg, 1.25 s stun + 30% slow 1.5 s after release</b>, 8 s CD</td><td>Trades a binary 2 s stun for a legible, reducible control window (P1, P2).</td></tr>
-<tr><td>Mammal Bond</td><td>15 s CD: fast reload + 1 free charge</td><td><b>12 s CD</b>, also refunds 1 Blockade charge</td><td>Gives her a real rhythm loop for the mid-fight (P4).</td></tr>
-<tr><td>Squirrel Tsunami</td><td>150 dmg, horde 300 HP</td><td>150 dmg, <b>horde 450 HP</b></td><td>The ult should zone for ~5 s, not die to one Psylocke volley.</td></tr>
+<tr><th style="width:190px">Slot</th><th>Ability</th><th style="width:84px">Status</th><th>Specification</th></tr>
+<tr><td><b>LMB</b></td><td>Burst Acorn — flight</td><td><span class="chg"></span></td><td>Bouncy arced projectile, variable bounces → <b>max 2 bounces, first-bounce restitution raised</b> (more predictable first arc). Attack the randomness directly, where the Dev Vision located it — not the damage (P2).</td></tr>
+<tr><td><b>LMB</b></td><td>Burst Acorn — splash</td><td><span class="chg"></span></td><td>3 m radius, 60% falloff at edge → <b>2.5 m radius, 65% falloff (edge 35)</b>. Tighter splash directly solves "unintended off-screen damage" (P1) while a 100 direct hit restores the payoff.</td></tr>
+<tr><td><b>LMB</b></td><td>Burst Acorn — damage</td><td><span class="chg"></span></td><td>95 → <b>100 direct, still no crit</b>. 1.5/s × 12 ammo: DPS ≈150 direct-ceiling, behind peeling Duelists — she wins through setups, not raw output.</td></tr>
+<tr><td><b>Passive</b></td><td>Nut Hoard</td><td><span class="new"></span></td><td><b>New:</b> 3 acorn hits on the same target within 4 s arm the next acorn at <b>+40% (140)</b>, with a visible nut-glow telegraph. An accuracy payoff that rewards the aimed playstyle the rework wanted, without any single hit reaching one-shot range (140 &lt; 250) (P1, P3).</td></tr>
+<tr><td><b>Ability</b></td><td>Squirrel Blockade</td><td><span class="chg"></span></td><td>50 dmg, 2 s stun, 8 s CD → <b>60 dmg, 1.25 s stun + 30% slow 1.5 s after release</b>, 8 s CD. Trades a binary 2 s stun for a legible, reducible control window (P1, P2).</td></tr>
+<tr><td><b>Ability</b></td><td>Mammal Bond</td><td><span class="chg"></span></td><td>15 s CD: fast reload + 1 free charge → <b>12 s CD, also refunds 1 Blockade charge</b>. Gives her a real rhythm loop for the mid-fight (P4).</td></tr>
+<tr><td><b>Ultimate</b></td><td>Squirrel Tsunami</td><td><span class="chg"></span></td><td>150 dmg, horde 300 HP → 150 dmg, <b>horde 450 HP</b>. The ult should zone for ~5 s, not die to one Psylocke volley.</td></tr>
 </table>
 
 <div class="callout ok">
@@ -565,14 +565,14 @@ document.documentElement.dataset.theme=t;})();
 </div>
 
 <!-- ══════════════════ 8 WATCHLIST ══════════════════ -->
-<h2 id="s8">8 · Case Studies 5–8 — The Watchlist, Worked</h2>
+<h2 id="s8">8 · Case Studies 5–8: The Watchlist</h2>
 
-<p>The four heroes below were the watchlist in v1.1's one-paragraph queue. Each now gets the full treatment: record, proof, spec table, math. Their problems are deliberately <b>different shapes from §4–7</b> — a passive siege engine in a diver's roster, solved with the watchlist's only full redesign (Peni), a ban-spiral the win rate can't see (Devil Dinosaur), a treadmill graduate losing three range bands at once (Elsa), and a frustration pick whose death window is shorter than a human reaction (Winter Soldier). Figure 8 maps each hero to its debt class, instrument, and success metric. Dec 8, 2026's official Version 20261211 balance post <span class="src">[20261211]</span> already moved on all four — each case study endorses, corrects, or extends that patch.</p>
+<p>The four heroes below were one-liners in v1.1. Now they get the same treatment as the first four: what the record shows, what the numbers say, what to change. They're queued for four different reasons. Peni is a set-up hero in a game that rewards movement, and she needs a new job, not new numbers. Devil Dinosaur wins about as often as any other tank but gets banned in 40% of lobbies, which tells you something the win rate can't. Elsa got nerfed into the ground when her real problem was range. Winter Soldier doesn't win too much; he just makes you feel helpless for a second and a half. The Version 20261211 balance post from Dec 8 <span class="src">[20261211]</span> already touched all four. Where it's right we say so. Where it misses, we go further.</p>
 
 <figure class="chart">
   <div class="ct">Figure 8 — One debt, one instrument: the watchlist quadrants</div>
   <div id="fig8"></div>
-  <div class="cs">Each watchlist hero carries a different debt class — broken stat, ban-spiral polarization, treadmill graduation, sub-reaction frustration window — and each class has exactly one correct instrument and one honest success metric. Peni's problem is her job description, not her numbers — she is the one full redesign; for the other three, the fix keeps the job and changes the instrument.</div>
+  <div class="cs">Win rate says who's strong. Ban rate says who's hated. The watchlist sits in three different spots on that map, which is why three of them need three different kinds of fix. Peni needs something else entirely: her problem is what she's built to do, not how strong she is.</div>
 </figure>
 
 <!-- ══════════ 8.1 PENI PARKER ══════════ -->
@@ -583,35 +583,35 @@ document.documentElement.dataset.theme=t;})();
 
 <div class="quote">"Peni's problem is that she is far too passive and reliant on set-up and zone control. She is broken on one or two maps because of how hard it is to get rid of the nests, so the comp will focus on keeping her alive at all cost. Fighting Peni on the maps where she is meta is just unfun and impossible — it's a ban-or-lose character. Transition her into a more proactive tank with more offensive capabilities, at the cost of some zone control."<span class="who">— Community diagnosis, submitted with v1.3 of this document (adopted here as the section thesis)</span></div>
 
-<p><b>S11 record:</b> <b>59.75% win</b> — #1 of 57, a full 2.7 points over #2 — with a <b>31.5% ban rate</b> and only 6.0% pick <span class="src">[rivalsheroes]</span>. The shipped ledger fights her the statistical way: S11.5 nerfed Cyber-Web healing/movement <span class="src">[Beebom]</span>, and Dec 11 (Version 20261211) removed the ally heal/speed from webs and cut the nest <b>350 → 300 HP</b> <span class="src">[20261211]</span>. That treats the symptom. The community diagnosis above identifies the disease: <b>her power is spent before the fight starts</b> — on a pre-built nest, concealed mines, and a bonus-health bank — so on the one or two maps whose geometry feeds that setup, the enemy's realistic options are ban, lose, or play protect-the-objectionable-object for ten minutes. Meanwhile in motion she brings a 120 dps pellet gun and no engage threat at all: nothing about the hero invites the 94% of players who never see her maps. A hero that is simultaneously the best win-rate pick in the game and one nobody wants to play <i>is a redesign signal</i>, not a nerf target.</p>
+<p><b>S11 record:</b> <b>59.75% win</b>, #1 of 57 by 2.7 points, with a <b>31.5% ban rate</b> and 6.0% pick <span class="src">[rivalsheroes]</span>. NetEase has been fighting her the statistical way: S11.5 hit her web healing and movement <span class="src">[Beebom]</span>, and the Dec 11 patch removed the ally heal and speed from webs and dropped the nest to <b>300 HP</b> <span class="src">[20261211]</span>. Those changes miss the point. Her power is all set-up: nest down, mines hidden, bonus health banking while she stands still. On the one or two maps with chokepoints that feed that playstyle, the other team's options are ban, lose, or spend ten minutes playing around a minefield they can't see. Everywhere else she's a 650 HP hero with a 120 dps pellet gun and no way to start a fight. The best hero in the game, on 2 of 40 maps, picked by almost nobody. That's a redesign signal, not a nerf target.</p>
 
 <div class="proof">
-  <b>Why stat nerfs cannot fix this shape.</b> Nerf the nest to 250 and on her maps she is merely slower to come online while still unremoveable once online (concealed mines regenerate, webs slow entry, the bank refills); everywhere else she falls off the roster entirely. Her power curve is a step function of geometry — numbers move the step, not the shape. The fix that matches the diagnosis: <b>delete the standing-still win condition and pay for a proactive one</b> — accepting a lower win rate in exchange for a pick rate worth having.
+  <b>Why nerfs can't fix this.</b> Cut the nest to 250 and on her maps she just takes a little longer to build the same unremoveable grid. Mines regenerate, webs slow anyone walking in, the bank refills. Everywhere else she falls off the roster completely. Her strength is a step function of the map: numbers move where the step happens, not whether it's there. The real fix is to take away her standing-still win condition and give her something to do with her hands.
 </div>
 
-<h4>The rework: "Shock Assault" — zone control out, offense in</h4>
+<h4>The rework: "Shock Assault"</h4>
 <table>
 <tr><th style="width:190px">Slot</th><th>Ability</th><th style="width:84px">Status</th><th>Specification</th></tr>
-<tr><td><b>LMB</b></td><td>Cyber-Web Cluster</td><td><span class="chg"></span></td><td><b>15+15 → 25+10</b> (140/s ceiling, +17%), projectile speed <b>150 → 175 m/s</b>. Her gun becomes something you can actually fight with in motion; the pellet quirk stays, the pellet damage stops being a formality.</td></tr>
-<tr><td><b>RMB</b></td><td>Cyber-Web Snare → <b>Web Whip</b></td><td><span class="new"></span></td><td>The zone-denial snare is retired. Web Whip is a single-target line ability: on hit, <b>Peni reels herself to the target (8–16 m)</b>, dealing <b>60 damage</b> and slowing <b>30% for 1 s</b>. 2 charges, 6 s each. This is her engage — visible, dodgeable, and it <i>is</i> her old snare physics inverted, so the fantasy survives the job change (P3).</td></tr>
-<tr><td><b>Shift</b></td><td>Bionic Spider-Nest → <b>Combat Nest</b></td><td><span class="chg"></span></td><td>Health <b>300 → 200</b>, throwable to any point within <b>20 m</b> (including mid-fight, forward), and its drones <b>prioritize whatever Peni last damaged</b>. Mines it spawns: <b>4 → 2</b>, damage <b>100 → 75</b>, <b>always visible</b>, no web concealment. A forward operating base you can dive with — not a fortress you server-defend (P1, P4).</td></tr>
-<tr><td><b>E</b></td><td>Arachno-Mines → <b>Arachno-Charges</b></td><td><span class="chg"></span></td><td>Mines become stickable charges: thrown <b>12 m</b>, adhere to enemy or geometry, <b>0.6 s visible fuse</b>, <b>90 damage</b>. 3 charges, 6 s recharge. Same "trap" fantasy, zero concealment, offensive by design — sieging a doorway now means throwing a spider mine at the doorway, not waiting for the doorway to walk in.</td></tr>
+<tr><td><b>LMB</b></td><td>Cyber-Web Cluster</td><td><span class="chg"></span></td><td><b>15+15 → 25+10</b> (140/s ceiling, +17%), projectile speed <b>150 → 175 m/s</b>. Good in motion now. The pellet quirk stays.</td></tr>
+<tr><td><b>RMB</b></td><td>Cyber-Web Snare → <b>Web Whip</b></td><td><span class="new"></span></td><td>The zone-denial snare is retired. Web Whip is a single-target line ability: on hit, <b>Peni reels herself to the target (8–16 m)</b>, dealing <b>60 damage</b> and slowing <b>30% for 1 s</b>. 2 charges, 6 s each. Her engage. Visible and dodgeable, and it's literally her old snare turned inside out, so the fantasy survives the job change (P3).</td></tr>
+<tr><td><b>Shift</b></td><td>Bionic Spider-Nest → <b>Combat Nest</b></td><td><span class="chg"></span></td><td>Health <b>300 → 200</b>, throwable to any point within <b>20 m</b> (including mid-fight, forward), and its drones <b>prioritize whatever Peni last damaged</b>. Mines it spawns: <b>4 → 2</b>, damage <b>100 → 75</b>, <b>always visible</b>, no web concealment. A forward base you can dive with, not a fortress you defend for ten minutes (P1, P4).</td></tr>
+<tr><td><b>E</b></td><td>Arachno-Mines → <b>Arachno-Charges</b></td><td><span class="chg"></span></td><td>Mines become stickable charges: thrown <b>12 m</b>, adhere to enemy or geometry, <b>0.6 s visible fuse</b>, <b>90 damage</b>. 3 charges, 6 s recharge. Same trap fantasy, no concealment, offensive by design.</td></tr>
 <tr><td><b>F</b></td><td>Cyber-Bond</td><td><span class="chg"></span></td><td>Unchanged mechanics, cooldown <b>12 s → 10 s</b> — the dive loop (Bond in, Whip, burst, Bond out) needs its enabler to come back around.</td></tr>
 <tr><td><b>Passive</b></td><td>Health &amp; web bank</td><td><span class="rm"></span></td><td>Pool <b>650 → 600</b>, and the web bonus-health bank (<b>150</b>) is <b>deleted</b>. She pays for her new offense in the one currency counterplay can always see: less health, no invisible refills (P2).</td></tr>
-<tr><td><b>Space</b></td><td>Wall Crawl</td><td><span class="keep"></span></td><td>Unchanged. It is her flank angle and her identity — and it finally has an offense to enable.</td></tr>
+<tr><td><b>Space</b></td><td>Wall Crawl</td><td><span class="keep"></span></td><td>Unchanged. Her flank angle, and now she has an offense for it to enable.</td></tr>
 <tr><td><b>Q</b></td><td>Spider-Sweeper</td><td><span class="chg"></span></td><td>Keep 60 dmg sweeps and the 70% speed boost; bonus health <b>450 → 300</b>, duration <b>12 → 10 s</b>, sweeps now <b>lunge 3 m forward</b>. The ult stops being a second fortification and becomes the assault form of the same idea.</td></tr>
 </table>
 
 <div class="proof">
-  <b>The math of the trade.</b><br>
-  · <b>Old fight budget (her maps):</b> 650 pool + 150 bank + 300 nest + drones ≈ 27 dps + 400 concealed-mine burst ≈ <b>1,100+ effective HP in a denial zone</b> that the attacker mostly cannot target. That is "ban or lose."<br>
-  · <b>New fight budget (anywhere):</b> 600 pool, no bank, nest 200 + 2 × 75 visible mines = <b>350 of fixed, targetable zone</b> (−56%). In exchange: dive kill on a 275-HP support = Web Whip 60 + ~0.9 s of LMB (126) + Arachno-Charge 90 ≈ <b>276 in ~1.3 s</b> — a real proactive kill window whose every component is visible before it fires.<br>
-  · <b>Projection:</b> win rate 59.75% → <b>~52–53%</b> (she stops being a coin-flip), pick rate 6.0% → <b>≥9%</b> (an assault fantasy that works on every map), ban rate 31.5% → <b>&lt;15%</b> (her maps stop being auto-bans because the setup no longer pre-fills the site).<br>
-  · <b>Success metric is the trade itself:</b> win rate down ~7 points, pick rate up ~50%, ban rate halved. If pick rate does not move, the redesign failed to attract players and the offense budget (LMB/Whip numbers) gets the next iteration.
+  <b>What the trade looks like in numbers.</b><br>
+  · Today on her maps: 650 pool + 150 bank + 300 nest + drones (~27 dps) + up to 400 damage from mines you can't see. That's over <b>1,100 effective HP inside a denial zone</b>. "Ban or lose" is just arithmetic.<br>
+  · After: 600 pool, no bank, nest 200 with 2 × 75 mines in the open. <b>350 of zone</b>, all of it targetable, 56% less than before. In exchange she gets a real dive: Web Whip 60 + about 0.9 s of gun (126) + a 90 stick = <b>276 damage in ~1.3 s</b> on a 275 HP support, every part of it visible before it lands.<br>
+  · Where it should land: win rate <b>~52–53%</b>, pick rate <b>9%+</b>, ban rate <b>under 15%</b>.<br>
+  · How to tell it worked: the win rate drops and the pick rate jumps. If the pick rate doesn't move, players aren't buying the new fantasy, and the next pass goes to her damage numbers.
 </div>
 
 <div class="callout">
-  <b>Why this is the watchlist's only full redesign:</b> the other three cases keep their jobs and fix their instruments. Peni's problem <i>is</i> her job — the game already has four zone-denial Vanguards (Groot, Strange, Venom, Thor in banner form) and one of them is the best hero in the game on two maps and unpicked on the rest. SP//dr as an assault mech is not a different hero; it is the version of Peni that exists on all 40 maps instead of two.
+  <b>Why Peni gets a redesign and the others don't:</b> Dino, Elsa and Bucky all do something the game needs; something about <i>how</i> they do it is broken. Peni's job itself is the problem. The game already has four Vanguards built around zone denial (Groot, Strange, Venom, Thor's banner), and the current Peni is the best hero in the game on two maps and unpicked on the other 38. SP//dr as an assault mech isn't a different hero. It's the same hero on the other 38 maps.
 </div>
 
 <!-- ══════════ 8.2 DEVIL DINOSAUR ══════════ -->
@@ -620,19 +620,19 @@ document.documentElement.dataset.theme=t;})();
 <div class="hh-meta">Devil Dinosaur · Vanguard · 825 HP · Type B — polarization, measured in bans</div>
 <div class="img-credit">Artwork: <a href="https://www.marvelrivals.com/heroes/1udf35cfda1w5/" target="_blank" rel="noopener">official Marvel Rivals hero page</a> · © NetEase / Marvel Games, used for commentary</div></div></div>
 
-<p><b>S11 record:</b> 51.71% win — <i>mediocre for a Vanguard</i> — and a <b>40.3% ban rate, the most-banned hero in the game</b> <span class="src">[rivalsheroes]</span>. Two of every five teams refuse to let him exist. That is the pick-or-ban spiral from §5 (Black Panther), one iteration further along: the ban rate, not the win rate, is the metric that says "design debt."</p>
+<p><b>S11 record:</b> 51.71% win, which is middling for a Vanguard, and a <b>40.3% ban rate, highest in the game</b> <span class="src">[rivalsheroes]</span>. Two teams in five won't let him on the field. That's the spiral §5 traced with Black Panther, one step further along: when the ban rate says there's a problem and the win rate doesn't, the problem isn't power.</p>
 
 <div class="quote">"The Slow effect from Impact Beam combined with the high percentage-based damage of Frenzied Feast puts immense health pressure on opposing frontline Vanguards in head-on fights while making it nearly impossible for them to create distance."<span class="who">— NetEase, Version 20261211 balance post, Dec 8, 2026 [20261211] — the developers describing their own ban leader</span></div>
 
-<p>NetEase's Dec 11 patch responds correctly but conservatively: <b>Impact Beam's Slow is removed</b> and Frenzied Feast's first four strikes drop <b>8% → 6% max HP</b> <span class="src">[20261211]</span>. Figure 9 shows why that will not move the ban rate: the Feast nerf changes almost nothing against the pools people actually ban him for.</p>
+<p>The Dec 11 patch goes after him the obvious way: <b>Impact Beam loses its Slow</b>, and Frenzied Feast's first four strikes drop from <b>8% to 6% max HP</b> <span class="src">[20261211]</span>. Figure 9 is why that won't move the ban rate: against the health pools people actually ban him over, the Feast change is a rounding error.</p>
 
 <figure class="chart">
   <div class="ct">Figure 9 — Frenzied Feast, full five-bite combo damage by target pool: pre-patch (8%) vs shipped (6%)</div>
   <div id="fig9"></div>
-  <div class="cs">The Dec 11 nerf removes 8–66 damage depending on pool — a 9% trim. Against a 275-HP Duelist the full Feast is 189 either way, and the ban driver was never the Feast: it is <b>Savage Predation's grab-and-hurl</b>, which removes a melee hero's survival rights without a cast (the same diagnosis as the JP thread [S20]). Stat nerfs cannot fix a missing telegraph.</div>
+  <div class="cs">The Dec 11 nerf takes 8–66 damage off the full combo depending on the target's pool, about 9%. Against a 275 HP Duelist, Feast still does 189. And Feast was never why he's banned anyway. The ban driver is <b>Savage Predation's grab-and-hurl</b>, which ends a melee hero's ability to survive a fight with no cast and no warning (the JP thread's diagnosis too [S20]). You can't nerf a missing telegraph.</div>
 </figure>
 
-<h4>The rework: "Hard-Cast Hurl" — a telegraph and a fatigue tax</h4>
+<h4>The rework: a telegraph and a cooldown tax on the grab</h4>
 <table>
 <tr><th style="width:190px">Slot</th><th>Ability</th><th style="width:84px">Status</th><th>Specification</th></tr>
 <tr><td><b>LMB</b></td><td>Primal Bite</td><td><span class="keep"></span></td><td>Unchanged: 75 dmg, 1.2% max-HP bleed / 4 s. Honest melee pressure.</td></tr>
@@ -645,7 +645,7 @@ document.documentElement.dataset.theme=t;})();
 </table>
 
 <div class="proof">
-  <b>The math the ban rate is telling you.</b> A 275-HP Venom-adjacent dive Duelist today: Predation bite 50 + hurl (no cast) → they are in the wall, dead or out of the fight, in 1.6 s, with zero counterplay frames. After: the same read grants <b>0.8 s of visible telegraph</b> — enough for Loki's runes, Invisible Woman's veil, or simply holding W — and the <i>second</i> grab in a fight costs an 11.5 s cooldown instead of an automatic 10 s. His win rate should not move (51.7% is fine); his <b>ban rate is the success metric: 40.3% → target &lt;25%</b>. If bans don't fall while the win rate holds, the next tool is structural (throw displacement on ult only), not statistical.
+  <b>What the ban rate is actually measuring.</b> Right now a diving Duelist gets bitten (50), hurled into a wall with no cast, and it's over in 1.6 seconds. No input from them in between. After the change, the same grab comes with <b>0.8 seconds of visible wind-up</b>: enough time for Loki's runes, a veil, or just walking back toward your team. The second grab in the same fight then costs 11.5 seconds of cooldown instead of 10. His win rate shouldn't move; 51.7% is fine. The number to watch is <b>bans: 40.3%, target under 25%</b>. If bans hold while the win rate holds, the next change is structural (a telegraph on the ult throw too), not another stat tap.
 </div>
 
 <!-- ══════════ 8.3 ELSA BLOODSTONE ══════════ -->
@@ -654,29 +654,29 @@ document.documentElement.dataset.theme=t;})();
 <div class="hh-meta">Elsa Bloodstone · Duelist · 250 HP · Type T — treadmill graduate, three-way range-band loss</div>
 <div class="img-credit">Artwork: <a href="https://www.marvelrivals.com/heroes/1a68bjjit9agr/" target="_blank" rel="noopener">official Marvel Rivals hero page</a> · © NetEase / Marvel Games, used for commentary</div></div></div>
 
-<p><b>S11 record:</b> <b>45.36% win (▼1.9 pts)</b>, 7.3% pick, 13.9% ban <span class="src">[rivalsheroes]</span>. Per the JP thread's ledger <span class="src">[S20]</span>, she took roughly six nerfs and thirteen adjustments on the way from strongest-hero to C-tier — the stat-nerf treadmill's other graduate, and the mirror image of §4's Hawkeye: a hero whose <i>numbers</i> were nerfed when her <i>shape</i> was the problem.</p>
+<p><b>S11 record:</b> <b>45.36% win, down 1.9 points</b>, 7.3% pick, 13.9% ban <span class="src">[rivalsheroes]</span>. The JP thread's count <span class="src">[S20]</span> has her at roughly six nerfs and thirteen adjustments between her release peak and C-tier. She's the treadmill from §4 (Hawkeye) run in reverse: nerfed on her numbers while the real problem was her shape.</p>
 
 <div class="proof">
-  <b>The shape problem, in numbers <span class="src">[kit pages]</span>:</b> her Double-Barrel Blaster falls off <b>20 m → 70% at 30 m</b>. Monster-Piercer, her "ranged" tool, is a <b>shotgun spread with a 6 m crosshair radius at 10 m</b>. Meanwhile her Smoky Snare targets enemies up to <b>30 m</b> away and her passive rewards the KOs it generates. She is a 20-meter hero whose kit keeps writing checks at 30 meters — overlapping Hela and Namor's range band with none of their reach, and losing all three ways. No damage nerf can fix a tool that exists at the wrong distance.
+  <b>The shape problem <span class="src">[kit pages]</span>:</b> her shotgun starts falling off at 20 m and hits 70% at 30 m. Her long-range option, Monster-Piercer, is a shotgun spread with a 6 m circle at 10 m. Meanwhile her snare reaches 30 m and her passive pays her for the kills it sets up. She's a 20-meter hero being asked to fight at 30, in Hela and Namor's range band, with half their reach. No damage nerf fixes a tool built for the wrong distance.
 </div>
 
 <div class="callout">
-  <b>Endorse Dec 11:</b> Smoky Snare loses its invisibility (visible on cast, indestructible only once fully deployed) <span class="src">[20261211]</span>. Stepping into an unseen 1.2 s immobilize had no counterplay (P1); a visible trap with an audible deploy is honest area denial. This is the first treadmill entry that fixed <i>information</i> instead of numbers.
+  <b>Dec 11 got this one right:</b> the snare is now visible the moment it's cast, and only indestructible once fully deployed <span class="src">[20261211]</span>. An invisible 1.2 s immobilize has no counterplay, period. It's the first change on this treadmill that fixed information instead of numbers.
 </div>
 
-<h4>The rework: "One Elsa, Two Bands" — a two-patch stat freeze plus one structural consolidation</h4>
+<h4>The rework: stop touching her stats, fix her range</h4>
 <table>
 <tr><th style="width:190px">Slot</th><th>Ability</th><th style="width:84px">Status</th><th>Specification</th></tr>
 <tr><td><b>All</b></td><td><b>Stat freeze</b></td><td><span class="new"></span></td><td><b>No damage, health, or cooldown changes for two full patches.</b> Every recent nerf is still in the shipped data; the hero needs the data to stop moving while her shape is examined. This is the prescription §8 of v1.1 made; we are keeping it, formally.</td></tr>
 <tr><td><b>LMB</b></td><td>Double-Barrel Blaster</td><td><span class="keep"></span></td><td>Unchanged: 4.5 × 10 per cast, falloff 20 m → 70% at 30 m. This is her <b>close band</b> and it is honest shotgun work.</td></tr>
-<tr><td><b>LMB</b></td><td>Monster-Piercer → <b>monster round</b></td><td><span class="chg"></span></td><td>From 5 spread bullets (12 + 0.8% max HP each) to <b>one piercing round: 70 damage, no crit, no falloff to 35 m</b>. Her mid-band tool stops being a worse Hela spread and becomes a readable marksman shot that rewards the snare setup she already wants (P3). Anti-Vanguard texture moves to Living Bullet, which already exists (40 bonus vs shields/bonus health).</td></tr>
+<tr><td><b>LMB</b></td><td>Monster-Piercer → <b>monster round</b></td><td><span class="chg"></span></td><td>From 5 spread bullets (12 + 0.8% max HP each) to <b>one piercing round: 70 damage, no crit, no falloff to 35 m</b>. Stops being a worse Hela spread and becomes a readable marksman shot that rewards the snare (P3). Anti-Vanguard texture moves to Living Bullet, which already exists (40 bonus vs shields/bonus health).</td></tr>
 <tr><td><b>E / Shift</b></td><td>Ruthless Pursuit + Helix Advance</td><td><span class="chg"></span></td><td>Keep both dashes and the empower rule. Bonus-health bank <b>75 → 50</b>: a 250-HP hero banking 75 invisible EHP (30% of her pool) on a mobility ability is a hidden third health bar (P2).</td></tr>
 <tr><td><b>F</b></td><td>Smoky Snare</td><td><span class="keep"></span></td><td>Endorse Dec 11 as shipped. Immobilize 1.2 s is acceptable <i>only</i> because the trap is now visible and the dash-to-target (60 m/s, 0.25 s) is the counterplay-visible commit it enables.</td></tr>
 <tr><td><b>Q</b></td><td>Apex Predator</td><td><span class="keep"></span></td><td>Unchanged: 75 seize + 125 bite, ability lockout while seized. Loud, dodgeable, fine.</td></tr>
 </table>
 
 <div class="proof">
-  <b>Band math.</b> Today her effective damage at 25 m vs a 275-HP Duelist: Blaster ~31.5 (70% falloff) per 10-bullet cast ≈ <b>31</b>; Piercer spread connects maybe 2–3 of 5 bullets ≈ <b>32</b>. After: Blaster stays 31 (close tool), Piercer is a guaranteed <b>70</b> at 35 m — her mid-range output <b>doubles</b> where she had none, without touching her (already nerfed) close-range numbers. Projection: 45.36% → <b>48–50%</b> with pick rate recovering first. Success metric: pick ×2, win rate ≥48, without a single stat buff.
+  <b>What the range fix is worth.</b> Today at 25 m against a 275 HP Duelist: a full Blaster cast does about <b>31</b> after falloff, and the Piercer spread lands maybe 2–3 of 5 pellets, call it <b>32</b>. After: Blaster unchanged, Piercer is a guaranteed <b>70</b> out to 35 m. Her mid-range damage roughly doubles, without touching her close-range numbers, which have already been nerfed six ways. Projection: 45.36% → <b>48–50%</b>, and the pick rate should recover first. Not one stat buff in the whole patch.
 </div>
 
 <!-- ══════════ 8.4 WINTER SOLDIER ══════════ -->
@@ -685,29 +685,29 @@ document.documentElement.dataset.theme=t;})();
 <div class="hh-meta">James "Bucky" Barnes · Duelist · 275 HP · Type F — a frustration pick with a sub-reaction death window</div>
 <div class="img-credit">Artwork: <a href="https://www.marvelrivals.com/heroes/29jechwuy3hum/" target="_blank" rel="noopener">official Marvel Rivals hero page</a> · © NetEase / Marvel Games, used for commentary</div></div></div>
 
-<p><b>S11 record:</b> 46.73% win (−0.6), 16.4% pick, <b>15.7% ban</b> <span class="src">[rivalsheroes]</span>. A middling win rate with a heavy ban is the signature of a <b>frustration pick</b>: the hero doesn't win too often — he makes you feel powerless when he does. The mechanism is the arm-grab loop: Bionic Hook (pull, 15–20 dmg) → Trooper's Fist (seize 25, launch 65) → Roterstern burst (80/hit, 2.5/s) → Tainted Voltage (55, −25% slow) into <b>Kraken Impact's Culling</b>, which executes any marked target below <b>20% max HP instantly</b> <span class="src">[kit pages]</span>.</p>
+<p><b>S11 record:</b> 46.73% win, 16.4% pick, <b>15.7% ban</b> <span class="src">[rivalsheroes]</span>. Average win rate, heavy ban: people aren't banning him because he's too strong, they're banning him because of how it feels when he isn't. The loop: Bionic Hook pulls you (15–20), Trooper's Fist seizes (25) and launches you (65), Roterstern bursts (80 a round, 2.5 a second), Tainted Voltage slows you (55, −25%), and <b>Kraken Impact's Culling</b> instantly kills any marked target under <b>20% max HP</b> <span class="src">[kit pages]</span>.</p>
 
 <div class="proof">
-  <b>The death-window proof.</b> Versus a 275-HP support: Hook 20 + Fist seize 25 + three Roterstern rounds 240 + Tainted Voltage 55 = <b>340 damage in ~1.4 s</b>, inside a chain that opens with a pull. The victim's input opportunities in that window: <b>none of length ≥0.35 s</b> — below the reaction floor (P1). The ult then cleans up: Culling executes below 55 HP (20% of 275) even if the combo leaves a sliver. NetEase's Dec 11 patch lowered the Ceaseless Charge bonus-health cap <b>150 → 100</b> <span class="src">[20261211]</span> — correct, but it trims effective HP from ~425 to ~375 while leaving the window itself untouched.
+  <b>The window.</b> Against a 275 HP support: Hook 20 + Fist 25 + three rounds of Roterstern (240) + Tainted Voltage 55 = <b>340 damage in about 1.4 seconds</b>, starting with a pull. The longest gap the victim gets to act in is under 0.35 s. Nobody reacts that fast, consistently, mid-fight (P1). And if the combo leaves a sliver, Culling cleans up below 55 HP. The Dec 11 cap on Ceaseless Charge (bonus health 150 → 100 <span class="src">[20261211]</span>) is reasonable, but it takes his effective HP from ~425 to ~375 and leaves the window exactly as it was.
 </div>
 
 <h4>The rework: time, not damage</h4>
 <table>
 <tr><th style="width:190px">Slot</th><th>Ability</th><th style="width:84px">Status</th><th>Specification</th></tr>
 <tr><td><b>LMB</b></td><td>Roterstern</td><td><span class="keep"></span></td><td>Unchanged: 80 + 45 field, 3 rounds, falloff 20 m → 70% at 40 m. His laning damage is not the complaint.</td></tr>
-<tr><td><b>Shift</b></td><td>Trooper's Fist</td><td><span class="chg"></span></td><td>The seize-to-fire window lengthens by <b>+0.2 s</b> (the v1.1 prescription). A grab is a promise of a kill; the promise must include a beat where the victim can spend an ability (P1, P4). His identity — seize, launch, execute — is untouched.</td></tr>
-<tr><td><b>Passive</b></td><td>Ceaseless Charge → <b>visible charge state</b></td><td><span class="chg"></span></td><td>Endorse the Dec 11 cap (100). Additionally the bionic arm displays its banked bonus health as a <b>visible charge glow with three states</b> (P2): 0–33 / 34–66 / 67–100. Opponents can currently see the arm, not the decision it enables; the recap sheet after death mentions none of it.</td></tr>
+<tr><td><b>Shift</b></td><td>Trooper's Fist</td><td><span class="chg"></span></td><td>The seize-to-fire window lengthens by <b>+0.2 s</b> (the v1.1 prescription). A grab promises a kill; the victim should get one beat to spend an ability first (P1, P4). Seize, launch, execute: the identity stays.</td></tr>
+<tr><td><b>Passive</b></td><td>Ceaseless Charge → <b>visible charge state</b></td><td><span class="chg"></span></td><td>Endorse the Dec 11 cap (100). Additionally the bionic arm displays its banked bonus health as a <b>visible charge glow with three states</b> (P2): 0–33 / 34–66 / 67–100. You can see the arm today. You can't see what's banked in it. Now you can.</td></tr>
 <tr><td><b>Q</b></td><td>Kraken Impact — Culling</td><td><span class="chg"></span></td><td>Culling threshold <b>20% → 15%</b>, and the mark renders a <b>threshold ring visible to the victim</b> showing whether they are in execute range. Execution ults are legitimate; <i>invisible</i> execution thresholds are not (P2). The 8 s post-cull recharge and 3100 energy stay.</td></tr>
 <tr><td><b>E</b></td><td>Tainted Voltage</td><td><span class="chg"></span></td><td>Slow −25% for <b>2 s → 1.5 s</b>. One quarter-second trimmed from the combo's glue; the knock-down of flyers (his anti-air identity) stays.</td></tr>
 <tr><td><b>RMB</b></td><td>Bionic Hook</td><td><span class="chg"></span></td><td>Cooldown <b>15 s → 13 s</b>. Compensation: with a longer seize window and a smaller cull, the hook read is his skill ceiling — reward hitting it.</td></tr>
 </table>
 
 <div class="proof">
-  <b>Window math.</b> Current vs 275 pool: cull executes below 55 HP, so the combo only needs <b>220 damage</b> to earn the execute — a 3-round Roterstern burst alone (240) qualifies. Proposed: cull below 41 HP (15%), so the combo must earn <b>234</b>, while the +0.2 s seize window and 0.5 s shorter slow give the victim two genuine input beats. Net hero power: −3% (win rate ~46.5% expected, unchanged within noise). Net frustration: the ban metric to watch is again the point — <b>15.7% → target &lt;10%</b> — because the fix restores information and time, which is precisely what a frustration pick is hiding.
+  <b>The numbers behind the window.</b> Culling kills below 55 HP on a 275 pool, so the combo only has to land <b>220</b> before the ult does the rest. Three rounds of Roterstern alone (240) cover that. At 15% the bar moves to <b>234</b>, and the +0.2 s on the seize plus the 0.5 s shorter slow give the victim two real chances to act. That's the whole change. His win rate stays around 46.5%, within noise. The stat that should move is the ban rate, <b>15.7% → under 10%</b>, because what this fixes is time and information, the two things a frustration pick takes away.
 </div>
 
 <div class="callout">
-  <b>How §8 connects back to §2:</b> four heroes, four different debts, one shared method — Peni needs a new job (zone control → shock assault), Dino needs a telegraph, Elsa needs her shape to stop being nerfed, Bucky needs his window lengthened. None of them needed the same fix. That is the document's whole thesis, now demonstrated eight times.
+  <b>What §8 adds up to:</b> Peni needs a new job, Dino needs a telegraph, Elsa needs her range band back, Bucky needs a longer window. Four different fixes for four different problems, and the same test each time: not "did the win rate move," but "did the frustration move." That's the whole document in one section.
 </div>
 
 
@@ -826,15 +826,15 @@ document.documentElement.dataset.theme=t;})();
 
 <!-- ══════════════════ 12 APPENDIX B ══════════════════ -->
 <h2 id="s13">13 · Appendix B — Glossary &amp; Formulas</h2>
-<dl class="kv">
-  <dt>TTK</dt><dd>Time-to-kill from full HP vs a stationary target: <span class="mono">TTK = (⌈HP/D⌉ − 1) × t_cycle + t_flight</span>.</dd>
-  <dt>Break-point</dt><dd>A damage value D such that D ≥ HP(pool) — the enabling condition for a one-shot.</dd>
-  <dt>Effective HP</dt><dd>Base HP + shields/overshield available at engagement start. Black Panther S11: 150 + 125 = 275.</dd>
-  <dt>Regenerative Shield</dt><dd>Pool that fully refills over 5 s after 5 s without taking damage; rate = pool ÷ 5 (e.g., 125 pool → 25/s) <span class="mono">[NetEase definition, Version 20260710]</span>.</dd>
-  <dt>Pick rate</dt><dd>Share of teams fielding the hero; ban rate — share of teams banning it.</dd>
-  <dt>Type A–D</dt><dd>This document's taxonomy of broken design shapes (§3.1).</dd>
-  <dt>Invariant</dt><dd>A structural property (e.g., max single hit &lt; 250) that future numeric tuning must not violate.</dd>
-</dl>
+<table>
+<tr><th style="width:190px">Term</th><th>Definition</th></tr>
+<tr><td><b>Break-point</b></td><td>A damage value D such that D ≥ HP(pool) — the enabling condition for a one-shot.</td></tr>
+<tr><td><b>Effective HP</b></td><td>Base HP + shields/overshield available at engagement start. Black Panther S11: 150 + 125 = 275.</td></tr>
+<tr><td><b>Regenerative Shield</b></td><td>Pool that fully refills over 5 s after 5 s without taking damage; rate = pool ÷ 5 (e.g., 125 pool → 25/s) <span class="mono">[NetEase definition, Version 20260710]</span>.</td></tr>
+<tr><td><b>Pick rate</b></td><td>Share of teams fielding the hero; ban rate — share of teams banning it.</td></tr>
+<tr><td><b>Type A–D</b></td><td>This document's taxonomy of broken design shapes (§3.1).</td></tr>
+<tr><td><b>Invariant</b></td><td>A structural property (e.g., max single hit &lt; 250) that future numeric tuning must not violate.</td></tr>
+</table>
 <p class="small">Document <span data-bind="docid">MR-REWORK-v1.3</span> · Compiled <span data-bind="updated">December 11, 2026</span> · All kit numbers reflect Season 11 (Version 20261113) where sourced; figures marked [wiki] are community-maintained wiki values current as of their stated page-edit dates. Hero names and Marvel Rivals are property of NetEase/Marvel — this is a fan-made design document.</p>
 
 </main>
